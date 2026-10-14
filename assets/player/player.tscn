@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://d37kd26rukorj"]
+
+[ext_resource type="Script" uid="uid://dwu44b3vfjhad" path="res://assets/player/player.gd" id="1_player"]
+
+[sub_resource type="StandardMaterial3D" id="Material_player"]
+albedo_color = Color(0.1, 0.65, 1, 1)
+
+[sub_resource type="CapsuleMesh" id="Mesh_player"]
+material = SubResource("Material_player")
+
+[node name="Player" type="Node3D" unique_id=1213948965]
+script = ExtResource("1_player")
+walk_speed = null
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=694767837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("Mesh_player")

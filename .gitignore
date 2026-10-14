@@ -17,6 +17,14 @@ mono_crash.*.json
 # Local build output.
 build/
 builds/
+.build/
+.builds/
+
+# Resources
+resources/music_loops/
+resources/pixel_rpg/
+addons/ziva_agent/
+
 
 # Godot 4.0 compatibility:
 # Godot 4.0 may store sensitive credentials in export_presets.cfg.

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cbf44rjvs81hw"
+path="res://.godot/imported/cell_4.obj-3c98911f75e12a8e38c0e7d14e2e1423.mesh"
+
+[deps]
+
+files=["res://.godot/imported/cell_4.obj-3c98911f75e12a8e38c0e7d14e2e1423.mesh"]
+
+source_file="res://resources/cell_meshes/cell_4/cell_4.obj"
+dest_files=["res://.godot/imported/cell_4.obj-3c98911f75e12a8e38c0e7d14e2e1423.mesh", "res://.godot/imported/cell_4.obj-3c98911f75e12a8e38c0e7d14e2e1423.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

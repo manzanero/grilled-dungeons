@@ -1,0 +1,15 @@
+[remap]
+
+importer="Voxly-Core.VoxelSet"
+type="Resource"
+uid="uid://bmhke6e70lout"
+path="res://.godot/imported/LICENSE.txt-358398acdcd51139f56441404397e246.tres"
+
+[deps]
+
+source_file="res://addons/psx_shader/LICENSE.txt"
+dest_files=["res://.godot/imported/LICENSE.txt-358398acdcd51139f56441404397e246.tres"]
+
+[params]
+
+allow_repeated=false

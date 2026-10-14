@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b46pjv3tpr7ga"]
+
+[ext_resource type="Script" uid="uid://dvr0mdoeqdxfj" path="res://assets/level/level.gd" id="1_vdxd4"]
+
+[node name="Level" type="Node3D" unique_id=64631736]
+script = ExtResource("1_vdxd4")
+
+[node name="Cells" type="Node3D" parent="." unique_id=1478251642]

@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://chpcwppsa47xq"]
+
+[ext_resource type="Script" uid="uid://bt73gpbaxyo37" path="res://assets/ui/dungeon_ui/dungeon_ui.gd" id="1_ytxu0"]
+[ext_resource type="PackedScene" uid="uid://bbl76utw1cqfm" path="res://assets/world/world.tscn" id="2_ytxu0"]
+
+[node name="DungeonUi" type="Control" unique_id=902399321]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ytxu0")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=62643673]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1450898142]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer" unique_id=574314493]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="WorldArea" type="Control" parent="HBoxContainer/VBoxContainer2" unique_id=1217818824]
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="RenderSurface" type="Control" parent="HBoxContainer/VBoxContainer2/WorldArea" unique_id=1057605857]
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="HBoxContainer/VBoxContainer2/WorldArea/RenderSurface" unique_id=1603717425]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="HBoxContainer/VBoxContainer2/WorldArea/RenderSurface/SubViewportContainer" unique_id=1931761844]
+handle_input_locally = false
+msaa_3d = 1
+size = Vector2i(2, 2)
+render_target_update_mode = 4
+
+[node name="World" parent="HBoxContainer/VBoxContainer2/WorldArea/RenderSurface/SubViewportContainer/SubViewport" unique_id=1757741947 instance=ExtResource("2_ytxu0")]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2" unique_id=1644250250]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+
+[node name="BuildStatus" type="Label" parent="HBoxContainer/VBoxContainer2/VBoxContainer" unique_id=1780885221]
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+text = "WASD: mover / explorar · R: girar · E: construir sin moverte"
+autowrap_mode = 3
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="HBoxContainer" unique_id=1535651758]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2

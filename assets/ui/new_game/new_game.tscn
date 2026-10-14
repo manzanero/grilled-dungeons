@@ -1,0 +1,208 @@
+[gd_scene format=3 uid="uid://q33wf1hjd5tj"]
+
+[ext_resource type="Script" uid="uid://dy4fx7trtli5u" path="res://assets/ui/new_game/new_game.gd" id="1_66lew"]
+
+[sub_resource type="StyleBoxFlat" id="Style_disabled"]
+content_margin_left = 8.0
+content_margin_top = 7.0
+content_margin_right = 8.0
+content_margin_bottom = 7.0
+bg_color = Color(0.065, 0.075, 0.09, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="Style_focus"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.65, 0.3, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="Style_hover"]
+content_margin_left = 8.0
+content_margin_top = 7.0
+content_margin_right = 8.0
+content_margin_bottom = 7.0
+bg_color = Color(0.18, 0.16, 0.115, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.65, 0.3, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="Style_normal"]
+content_margin_left = 8.0
+content_margin_top = 7.0
+content_margin_right = 8.0
+content_margin_bottom = 7.0
+bg_color = Color(0.09, 0.105, 0.13, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.29, 0.25, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="Theme" id="Theme_menu"]
+default_font_size = 16
+Button/colors/font_color = Color(0.92, 0.88, 0.78, 1)
+Button/colors/font_disabled_color = Color(0.38, 0.4, 0.44, 1)
+Button/colors/font_focus_color = Color(1, 0.88, 0.55, 1)
+Button/colors/font_hover_color = Color(1, 0.88, 0.55, 1)
+Button/styles/disabled = SubResource("Style_disabled")
+Button/styles/focus = SubResource("Style_focus")
+Button/styles/hover = SubResource("Style_hover")
+Button/styles/normal = SubResource("Style_normal")
+Button/styles/pressed = SubResource("Style_hover")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_krxma"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+
+[node name="NewGame" type="Control" unique_id=505156869]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_menu")
+script = ExtResource("1_66lew")
+
+[node name="Background" type="ColorRect" parent="." unique_id=57712978]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.025, 0.032, 0.045, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1507603667]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 22
+
+[node name="Scroll" type="ScrollContainer" parent="Margin" unique_id=1425930496]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_krxma")
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Content" type="VBoxContainer" parent="Margin/Scroll" unique_id=1679348352]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="Eyebrow" type="Label" parent="Margin/Scroll/Content" unique_id=923046742]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.55, 0.3, 1)
+theme_override_font_sizes/font_size = 13
+text = "GRILLED DUNGEONS / NUEVA PARTIDA"
+
+[node name="Title" type="Label" parent="Margin/Scroll/Content" unique_id=2115052528]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.83, 0.56, 1)
+theme_override_font_sizes/font_size = 32
+text = "Nuevo Personaje"
+
+[node name="CharacterTitle" type="Label" parent="Margin/Scroll/Content" unique_id=166117063]
+layout_mode = 2
+text = "Selecciona un arquetipo para consultar su salud y habilidad."
+
+[node name="NameRow" type="HBoxContainer" parent="Margin/Scroll/Content" unique_id=969222424]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CharacterName" type="LineEdit" parent="Margin/Scroll/Content/NameRow" unique_id=93186503]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Héroe Anónimo (nombre opcional)"
+max_length = 40
+
+[node name="Archetype" type="OptionButton" parent="Margin/Scroll/Content/NameRow" unique_id=935255690]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Elige libremente uno de los once arquetipos."
+
+[node name="Result" type="Label" parent="Margin/Scroll/Content" unique_id=211844270]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 86)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+
+[node name="DungeonTitle" type="Label" parent="Margin/Scroll/Content" unique_id=1292659915]
+layout_mode = 2
+text = "Mazmorra inicial"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Margin/Scroll/Content" unique_id=1250798507]
+layout_mode = 2
+
+[node name="DungeonScroll" type="ScrollContainer" parent="Margin/Scroll/Content/HBoxContainer" unique_id=256972611]
+custom_minimum_size = Vector2(0, 190)
+layout_mode = 2
+size_flags_horizontal = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="DungeonGrid" type="GridContainer" parent="Margin/Scroll/Content/HBoxContainer/DungeonScroll" unique_id=1448060818]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Margin/Scroll/Content/HBoxContainer" unique_id=2038465936]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Details" type="Label" parent="Margin/Scroll/Content/HBoxContainer/VBoxContainer" unique_id=109347359]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.95, 0.83, 0.56, 1)
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+
+[node name="Status" type="Label" parent="Margin/Scroll/Content" unique_id=523828282]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Selecciona una mazmorra disponible para comenzar. El nombre es opcional."
+autowrap_mode = 3
+
+[node name="Back" type="Button" parent="Margin/Scroll/Content" unique_id=1708125865]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 10
+text = "Volver al menú"

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bbl76utw1cqfm"]
+
+[ext_resource type="Script" uid="uid://bgbtl5jehi4do" path="res://assets/world/world.gd" id="1_l57e8"]
+[ext_resource type="PackedScene" uid="uid://b0a6n5u0soqdp" path="res://assets/camera/camera.tscn" id="2_l57e8"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5f7xe"]
+sky_top_color = Color(0.22656249, 0.22656249, 0.3020833, 1)
+sky_horizon_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Sky" id="Sky_de5qo"]
+sky_material = SubResource("ProceduralSkyMaterial_5f7xe")
+
+[sub_resource type="Environment" id="Environment_l57e8"]
+background_mode = 2
+sky = SubResource("Sky_de5qo")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+
+[node name="World" type="Node3D" unique_id=1757741947]
+script = ExtResource("1_l57e8")
+
+[node name="Levels" type="Node3D" parent="." unique_id=302206360]
+
+[node name="Camera" parent="." unique_id=337089384 instance=ExtResource("2_l57e8")]
+unique_name_in_owner = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1612650408]
+environment = SubResource("Environment_l57e8")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1115551172]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bmbl3oqud1k1k"]
+
+[ext_resource type="Script" uid="uid://dk0hmv12670to" path="res://assets/cell/cell.gd" id="1_r5r4r"]
+[ext_resource type="ArrayMesh" uid="uid://g1m4p6f57ns4" path="res://resources/cell_meshes/cell_3/cell_3.obj" id="2_de5qo"]
+
+[node name="Cell" type="Node3D" unique_id=1536296408]
+script = ExtResource("1_r5r4r")
+
+[node name="MeshInstance" type="MeshInstance3D" parent="." unique_id=1643761937]
+unique_name_in_owner = true
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 2.5, 0, 2.5)
+mesh = ExtResource("2_de5qo")
