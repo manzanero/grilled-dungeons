@@ -1,0 +1,345 @@
+[gd_scene format=3 uid="uid://chpcwppsa47xq"]
+
+[ext_resource type="Script" uid="uid://bt73gpbaxyo37" path="res://ui/dungeon_ui/dungeon_ui.gd" id="1_duvrf"]
+[ext_resource type="StyleBox" uid="uid://bkunrgew1x54q" path="res://resources/themes/styles_boxes/style_box_flat.tres" id="2_2xfs3"]
+[ext_resource type="PackedScene" uid="uid://bbl76utw1cqfm" path="res://assets/world/world.tscn" id="2_gm325"]
+[ext_resource type="PackedScene" uid="uid://b1cvuanyqw2uo" path="res://ui/dungeon_ui/monster_card/monster_card.tscn" id="4_2xfs3"]
+[ext_resource type="PackedScene" uid="uid://drvgu26n3641l" path="res://ui/dungeon_ui/room_card/room_card.tscn" id="4_f2dp7"]
+[ext_resource type="Texture2D" uid="uid://bb2b8ri35qa4f" path="res://resources/monsters/dragon_rojo.png" id="7_2igq2"]
+[ext_resource type="Texture2D" uid="uid://cbw155jbe8upe" path="res://resources/ui/heart.png" id="8_lpyq8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gm325"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1796875, 0.16921972, 0.12263765, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7s47e"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.16666669, 0.16666669, 0.16666669, 1)
+border_width_left = 2
+border_width_top = 4
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.24739581, 0.24739581, 0.24739581, 1)
+border_blend = true
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 4
+
+[node name="DungeonUi" type="Control" unique_id=902399321]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_duvrf")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=541536015]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -0.500885
+offset_bottom = -0.5008545
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gm325")
+
+[node name="Panel" type="MarginContainer" parent="PanelContainer" unique_id=1145905146]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/Panel" unique_id=62643673]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/Panel/HBoxContainer" unique_id=2054936875]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_2xfs3")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/Panel/HBoxContainer/PanelContainer" unique_id=1597762740]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_bottom = 8
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/Panel/HBoxContainer/PanelContainer/MarginContainer" unique_id=535189491]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+
+[node name="LeftPanel" type="Control" parent="PanelContainer/Panel/HBoxContainer/PanelContainer/MarginContainer/ScrollContainer" unique_id=151481688]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/Panel/HBoxContainer/PanelContainer/MarginContainer/ScrollContainer/LeftPanel" unique_id=1499690822]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 704.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer/Panel/HBoxContainer" unique_id=574314493]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="BuildStatus" type="Label" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2" unique_id=1780885221]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+text = "WASD: mover / explorar · R: girar · E: construir sin moverte"
+autowrap_mode = 3
+
+[node name="WorldArea" type="Control" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2" unique_id=1217818824]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="RenderSurface" type="Control" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/WorldArea" unique_id=1057605857]
+unique_name_in_owner = true
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/WorldArea/RenderSurface" unique_id=1603717425]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/WorldArea/RenderSurface/SubViewportContainer" unique_id=1931761844]
+transparent_bg = true
+handle_input_locally = false
+msaa_3d = 1
+size = Vector2i(2, 2)
+render_target_update_mode = 4
+
+[node name="World" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/WorldArea/RenderSurface/SubViewportContainer/SubViewport" unique_id=1757741947 instance=ExtResource("2_gm325")]
+unique_name_in_owner = true
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2" unique_id=1084138544]
+custom_minimum_size = Vector2(0, 212)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_2xfs3")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer" unique_id=1892775476]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer" unique_id=928034762]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer" unique_id=1208504054]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RoomCards" type="HBoxContainer" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1749258454]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="RoomCard2" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/RoomCards" unique_id=1609408696 instance=ExtResource("4_f2dp7")]
+layout_mode = 2
+
+[node name="RoomCard3" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/RoomCards" unique_id=197607685 instance=ExtResource("4_f2dp7")]
+layout_mode = 2
+
+[node name="RoomCard4" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/RoomCards" unique_id=1690934667 instance=ExtResource("4_f2dp7")]
+layout_mode = 2
+
+[node name="RoomCard5" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/RoomCards" unique_id=1560549501 instance=ExtResource("4_f2dp7")]
+layout_mode = 2
+
+[node name="RoomCard6" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/RoomCards" unique_id=447024521 instance=ExtResource("4_f2dp7")]
+layout_mode = 2
+
+[node name="RoomCard7" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/RoomCards" unique_id=359835675 instance=ExtResource("4_f2dp7")]
+layout_mode = 2
+
+[node name="RoomCard8" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/RoomCards" unique_id=282225198 instance=ExtResource("4_f2dp7")]
+layout_mode = 2
+
+[node name="RoomCard9" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/RoomCards" unique_id=710683446 instance=ExtResource("4_f2dp7")]
+layout_mode = 2
+
+[node name="RoomCard10" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/RoomCards" unique_id=529614911 instance=ExtResource("4_f2dp7")]
+layout_mode = 2
+
+[node name="RoomCard11" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/RoomCards" unique_id=1975167987 instance=ExtResource("4_f2dp7")]
+layout_mode = 2
+
+[node name="RoomCard12" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/RoomCards" unique_id=896813288 instance=ExtResource("4_f2dp7")]
+layout_mode = 2
+
+[node name="MonsterCards" type="HBoxContainer" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1792252140]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="MonsterCard2" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/MonsterCards" unique_id=1523471550 instance=ExtResource("4_2xfs3")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MonsterCard3" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/MonsterCards" unique_id=670643370 instance=ExtResource("4_2xfs3")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MonsterCard4" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/MonsterCards" unique_id=93486080 instance=ExtResource("4_2xfs3")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MonsterCard5" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/MonsterCards" unique_id=1293979941 instance=ExtResource("4_2xfs3")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MonsterCard6" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/MonsterCards" unique_id=315848282 instance=ExtResource("4_2xfs3")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MonsterCard7" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/MonsterCards" unique_id=1457253909 instance=ExtResource("4_2xfs3")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MonsterCard8" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/MonsterCards" unique_id=584374751 instance=ExtResource("4_2xfs3")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MonsterCard9" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/MonsterCards" unique_id=1403169677 instance=ExtResource("4_2xfs3")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MonsterCard10" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/MonsterCards" unique_id=780079480 instance=ExtResource("4_2xfs3")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MonsterCard11" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/MonsterCards" unique_id=1428826801 instance=ExtResource("4_2xfs3")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MonsterCard12" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/MonsterCards" unique_id=207907264 instance=ExtResource("4_2xfs3")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="DragonCard" type="PanelContainer" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer" unique_id=682757250]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_7s47e")
+
+[node name="M" type="MarginContainer" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/DragonCard" unique_id=514759218]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_right = 4
+
+[node name="MonsterNameLabel" type="Label" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/DragonCard/M" unique_id=1409969037]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 4)
+theme_override_constants/line_spacing = -4
+theme_override_font_sizes/font_size = 8
+text = "Dragón Rojo"
+autowrap_mode = 3
+
+[node name="MonsterDamageLabel" type="Label" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/DragonCard" unique_id=1105529051]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -2)
+theme_override_font_sizes/font_size = 12
+text = "4🎲"
+horizontal_alignment = 1
+
+[node name="MonsterTextureRect" type="TextureRect" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/DragonCard" unique_id=591109472]
+unique_name_in_owner = true
+texture_filter = 3
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(-4, 0)
+texture = ExtResource("7_2igq2")
+stretch_mode = 4
+
+[node name="HeartTextureRect" type="TextureRect" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/DragonCard" unique_id=1759462339]
+unique_name_in_owner = true
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(-6, -6)
+texture = ExtResource("8_lpyq8")
+
+[node name="MonsterHealthLabel" type="Label" parent="PanelContainer/Panel/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HBoxContainer/DragonCard/HeartTextureRect" unique_id=1179749331]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -6.0
+offset_right = 8.0
+offset_bottom = 17.0
+grow_horizontal = 2
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-1, 14)
+theme_override_font_sizes/font_size = 12
+text = "20
+"
+horizontal_alignment = 1
+
+[node name="PanelContainer2" type="PanelContainer" parent="PanelContainer/Panel/HBoxContainer" unique_id=1430365511]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_2xfs3")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/Panel/HBoxContainer/PanelContainer2" unique_id=1827285698]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_bottom = 8
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/Panel/HBoxContainer/PanelContainer2/MarginContainer" unique_id=2046936130]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/Panel/HBoxContainer/PanelContainer2/MarginContainer/ScrollContainer" unique_id=1321056666]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3

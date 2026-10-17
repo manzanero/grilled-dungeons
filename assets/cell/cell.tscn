@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bmbl3oqud1k1k"]
 
 [ext_resource type="Script" uid="uid://dk0hmv12670to" path="res://assets/cell/cell.gd" id="1_r5r4r"]
-[ext_resource type="ArrayMesh" uid="uid://g1m4p6f57ns4" path="res://resources/cell_meshes/cell_3/cell_3.obj" id="2_de5qo"]
+[ext_resource type="ArrayMesh" uid="uid://g1m4p6f57ns4" path="res://resources/rooms/meshes/cell_3/cell_3.obj" id="2_de5qo"]
 
 [node name="Cell" type="Node3D" unique_id=1536296408]
 script = ExtResource("1_r5r4r")

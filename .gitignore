@@ -21,8 +21,7 @@ builds/
 .builds/
 
 # Resources
-resources/music_loops/
-resources/pixel_rpg/
+resources/lfs/
 addons/ziva_agent/
 
 

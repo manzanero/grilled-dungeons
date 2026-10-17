@@ -4,7 +4,7 @@ extends Node3D
 signal message_changed(message: String)
 signal cell_built(cell: Cell)
 
-const DEFINITION = preload("res://assets/data/dungeon_definition.gd")
+const DEFINITION = preload("res://data/dungeon_definition.gd")
 const CELL_SCENE: PackedScene = preload("res://assets/cell/cell.tscn")
 const HIGHLIGHT: Shader = preload("res://assets/cell/construction_highlight.gdshader")
 
@@ -23,14 +23,14 @@ func initialize(new_player: Player, new_level: Level) -> void:
 	player.construction_rotate_requested.connect(rotate_preview)
 	player.construction_confirm_requested.connect(confirm)
 
-func usable_rooms() -> Dictionary:
-	var result: Dictionary = {}
-	var rooms: Dictionary = level.metadata.rooms
-	for roll: int in range(2, 13):
-		var room_definitinon: Dictionary = rooms[roll]
-		if DEFINITION.available(rooms[roll]):
-			result[roll] = room_definitinon
-	return result
+#func usable_rooms() -> Dictionary:
+#	var result: Dictionary = {}
+#	var rooms: Dictionary = level.metadata.rooms
+#	for roll: int in range(2, 13):
+#		var room_definitinon: Dictionary = rooms[roll]
+#		if DEFINITION.available(rooms[roll]):
+#			result[roll] = room_definitinon
+#	return result
 
 func begin(new_direction: Vector2i) -> void:
 	direction = new_direction
@@ -45,7 +45,7 @@ func begin(new_direction: Vector2i) -> void:
 	if cell.is_revealed:
 		return
 		
-	var rooms: Dictionary = usable_rooms()
+	var rooms: Dictionary = level.metadata.rooms  #usable_rooms()
 	room_roll = DEFINITION.get_roll(rooms)
 	target = cell
 	player.is_building = true
@@ -73,7 +73,7 @@ func rotate_preview() -> void:
 		preview.quarter_rotation = posmod(preview.quarter_rotation + 1, 4)
 		
 	_update_message()
-
+	
 func confirm() -> void:
 	var room: Dictionary = level.metadata.rooms[room_roll]
 	room.used = room.get("used", 0) + 1

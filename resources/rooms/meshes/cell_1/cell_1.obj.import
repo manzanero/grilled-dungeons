@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bule3426j7n3f"
+path="res://.godot/imported/cell_1.obj-5e434a5c04c7faae18e462fdf487c678.mesh"
+
+[deps]
+
+files=["res://.godot/imported/cell_1.obj-5e434a5c04c7faae18e462fdf487c678.mesh"]
+
+source_file="res://resources/rooms/meshes/cell_1/cell_1.obj"
+dest_files=["res://.godot/imported/cell_1.obj-5e434a5c04c7faae18e462fdf487c678.mesh", "res://.godot/imported/cell_1.obj-5e434a5c04c7faae18e462fdf487c678.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
