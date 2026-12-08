@@ -1,6 +1,9 @@
 Política de privacidad de Grilled Dungeons
+
 Última actualización: 2026-12-08
+
 Desarrollador: Alejandro Manzanero Sobrado
+
 Contacto de privacidad: alejmans@gmail.com
 
 Esta política se aplica a la versión de Grilled Dungeons para Android. El juego no requiere una cuenta ni recopila, transmite o comparte datos personales o sensibles. No incluye publicidad ni herramientas de seguimiento o analítica.
