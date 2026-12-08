@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bys8g2amvx70b"]
+
+[ext_resource type="PackedScene" uid="uid://cl77ho6d5d2y3" path="res://ui/dungeon_ui/item_card/item_card.tscn" id="1"]
+
+[node name="MageSpellSlot" type="VBoxContainer" unique_id=1975748147]
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Card" parent="." unique_id=1274009713 instance=ExtResource("1")]
+layout_mode = 2
+size_flags_horizontal = 4

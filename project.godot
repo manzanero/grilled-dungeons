@@ -15,7 +15,14 @@ run/main_scene="res://ui/main_menu/main_menu.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Grilled Dungeons"
 config/features=PackedStringArray("4.8")
+boot_splash/stretch_mode=0
+boot_splash/use_filter=false
+boot_splash/image="uid://5nw5cxguay3s"
 config/icon="res://resources/icon.svg"
+
+[autoload]
+
+Music="*res://audio/music_director.gd"
 
 [display]
 
@@ -48,7 +55,7 @@ Voxly-Core.VoxelModel3D={
 
 [input]
 
-move_north={
+ui_left={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,
 "resource_local_to_scene": false,
@@ -60,42 +67,32 @@ move_north={
 "ctrl_pressed": false,
 "meta_pressed": false,
 "pressed": false,
-"keycode": 0,
-"physical_keycode": 87,
+"keycode": 4194319,
+"physical_keycode": 0,
 "key_label": 0,
 "unicode": 0,
 "location": 0,
 "echo": false,
 "script": null
-)]
-}
-move_south={
-"deadzone": 0.5,
-"events": [Object(InputEventKey,
+), Object(InputEventJoypadButton,
 "resource_local_to_scene": false,
 "resource_name": "",
-"device": 16,
-"window_id": 0,
-"alt_pressed": false,
-"shift_pressed": false,
-"ctrl_pressed": false,
-"meta_pressed": false,
+"device": -1,
+"button_index": 13,
+"pressure": 0.0,
 "pressed": false,
-"keycode": 0,
-"physical_keycode": 83,
-"key_label": 0,
-"unicode": 0,
-"location": 0,
-"echo": false,
 "script": null
-)]
-}
-move_west={
-"deadzone": 0.5,
-"events": [Object(InputEventKey,
+), Object(InputEventJoypadMotion,
 "resource_local_to_scene": false,
 "resource_name": "",
-"device": 16,
+"device": -1,
+"axis": 0,
+"axis_value": -1.0,
+"script": null
+), Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
 "window_id": 0,
 "alt_pressed": false,
 "shift_pressed": false,
@@ -111,12 +108,44 @@ move_west={
 "script": null
 )]
 }
-move_east={
+ui_right={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,
 "resource_local_to_scene": false,
 "resource_name": "",
 "device": 16,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 4194321,
+"physical_keycode": 0,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+), Object(InputEventJoypadButton,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"button_index": 14,
+"pressure": 0.0,
+"pressed": false,
+"script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"axis": 0,
+"axis_value": 1.0,
+"script": null
+), Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
 "window_id": 0,
 "alt_pressed": false,
 "shift_pressed": false,
@@ -132,7 +161,7 @@ move_east={
 "script": null
 )]
 }
-build_rotate={
+ui_up={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,
 "resource_local_to_scene": false,
@@ -144,8 +173,40 @@ build_rotate={
 "ctrl_pressed": false,
 "meta_pressed": false,
 "pressed": false,
+"keycode": 4194320,
+"physical_keycode": 0,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+), Object(InputEventJoypadButton,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"button_index": 11,
+"pressure": 0.0,
+"pressed": false,
+"script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"axis": 1,
+"axis_value": -1.0,
+"script": null
+), Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
 "keycode": 0,
-"physical_keycode": 82,
+"physical_keycode": 87,
 "key_label": 0,
 "unicode": 0,
 "location": 0,
@@ -153,12 +214,217 @@ build_rotate={
 "script": null
 )]
 }
-build_confirm={
+ui_down={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,
 "resource_local_to_scene": false,
 "resource_name": "",
 "device": 16,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 4194322,
+"physical_keycode": 0,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+), Object(InputEventJoypadButton,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"button_index": 12,
+"pressure": 0.0,
+"pressed": false,
+"script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"axis": 1,
+"axis_value": 1.0,
+"script": null
+), Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 83,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+move_north={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 87,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+), Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 4194320,
+"physical_keycode": 0,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+move_south={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 83,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+), Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 4194322,
+"physical_keycode": 0,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+move_west={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 65,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+), Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 4194319,
+"physical_keycode": 0,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+move_east={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 68,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+), Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 4194321,
+"physical_keycode": 0,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+build_rotate_right={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
 "window_id": 0,
 "alt_pressed": false,
 "shift_pressed": false,
@@ -174,8 +440,47 @@ build_confirm={
 "script": null
 )]
 }
+build_rotate_left={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 81,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+joystick_unused={
+"deadzone": 0.5,
+"events": []
+}
+camera_zoom_in={
+"deadzone": 0.5,
+"events": []
+}
+camera_zoom_out={
+"deadzone": 0.5,
+"events": []
+}
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
 
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.14901961, 0.1764706, 0.18039216, 1)

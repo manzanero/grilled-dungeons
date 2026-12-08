@@ -1,79 +1,48 @@
 [gd_scene format=3 uid="uid://q33wf1hjd5tj"]
 
 [ext_resource type="Script" uid="uid://dy4fx7trtli5u" path="res://ui/new_game/new_game.gd" id="1_66lew"]
+[ext_resource type="StyleBox" uid="uid://druyoehyvxus7" path="res://ui/dungeon_ui/monster_card/monster_box_flat.tres" id="2_g2lyi"]
+[ext_resource type="Texture2D" uid="uid://b2612016vncq4" path="res://resources/ui/archetypes/0_gnome.png" id="3_sn2rd"]
+[ext_resource type="Texture2D" uid="uid://cbw155jbe8upe" path="res://resources/ui/heart.png" id="4_sn2rd"]
 
-[sub_resource type="StyleBoxFlat" id="Style_disabled"]
-content_margin_left = 8.0
-content_margin_top = 7.0
-content_margin_right = 8.0
-content_margin_bottom = 7.0
-bg_color = Color(0.065, 0.075, 0.09, 1)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_b4va4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1k7ky"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rv0ca"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.5755209, 0.5755209, 0.5755209, 1)
+border_width_left = 4
+border_width_top = 8
+border_width_right = 4
+border_width_bottom = 8
+border_blend = true
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[sub_resource type="StyleBoxFlat" id="Style_focus"]
-bg_color = Color(0, 0, 0, 0)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.85, 0.65, 0.3, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7m6y0"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.4192708, 0.4192708, 0.4192708, 1)
+border_width_left = 8
+border_width_top = 16
+border_width_right = 8
+border_width_bottom = 16
+border_color = Color(0.5104166, 0.5104166, 0.5104166, 1)
+border_blend = true
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[sub_resource type="StyleBoxFlat" id="Style_hover"]
-content_margin_left = 8.0
-content_margin_top = 7.0
-content_margin_right = 8.0
-content_margin_bottom = 7.0
-bg_color = Color(0.18, 0.16, 0.115, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.85, 0.65, 0.3, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="Style_normal"]
-content_margin_left = 8.0
-content_margin_top = 7.0
-content_margin_right = 8.0
-content_margin_bottom = 7.0
-bg_color = Color(0.09, 0.105, 0.13, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.3, 0.29, 0.25, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="Theme" id="Theme_menu"]
-default_font_size = 16
-Button/colors/font_color = Color(0.92, 0.88, 0.78, 1)
-Button/colors/font_disabled_color = Color(0.38, 0.4, 0.44, 1)
-Button/colors/font_focus_color = Color(1, 0.88, 0.55, 1)
-Button/colors/font_hover_color = Color(1, 0.88, 0.55, 1)
-Button/styles/disabled = SubResource("Style_disabled")
-Button/styles/focus = SubResource("Style_focus")
-Button/styles/hover = SubResource("Style_hover")
-Button/styles/normal = SubResource("Style_normal")
-Button/styles/pressed = SubResource("Style_hover")
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_krxma"]
-content_margin_left = 8.0
-content_margin_top = 8.0
-content_margin_right = 8.0
-content_margin_bottom = 8.0
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_chou0"]
 
 [node name="NewGame" type="Control" unique_id=505156869]
 layout_mode = 3
@@ -82,7 +51,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = SubResource("Theme_menu")
 script = ExtResource("1_66lew")
 
 [node name="Background" type="ColorRect" parent="." unique_id=57712978]
@@ -93,7 +61,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.025, 0.032, 0.045, 1)
+color = Color(0.04453125, 0.045703128, 0.046875, 1)
 
 [node name="Margin" type="MarginContainer" parent="." unique_id=1507603667]
 layout_mode = 1
@@ -105,104 +73,730 @@ grow_vertical = 2
 theme_override_constants/margin_left = 28
 theme_override_constants/margin_top = 22
 theme_override_constants/margin_right = 28
-theme_override_constants/margin_bottom = 22
+theme_override_constants/margin_bottom = 108
 
-[node name="Scroll" type="ScrollContainer" parent="Margin" unique_id=1425930496]
+[node name="Back" type="Button" parent="Margin" unique_id=1708125865]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_krxma")
-follow_focus = true
-horizontal_scroll_mode = 0
+size_flags_horizontal = 0
+size_flags_vertical = 2
+text = "Volver al menú"
 
-[node name="Content" type="VBoxContainer" parent="Margin/Scroll" unique_id=1679348352]
+[node name="Content" type="VBoxContainer" parent="Margin" unique_id=1679348352]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+mouse_filter = 2
 theme_override_constants/separation = 12
 
-[node name="Eyebrow" type="Label" parent="Margin/Scroll/Content" unique_id=923046742]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.7, 0.55, 0.3, 1)
-theme_override_font_sizes/font_size = 13
-text = "GRILLED DUNGEONS / NUEVA PARTIDA"
-
-[node name="Title" type="Label" parent="Margin/Scroll/Content" unique_id=2115052528]
+[node name="Title" type="Label" parent="Margin/Content" unique_id=2115052528]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.83, 0.56, 1)
 theme_override_font_sizes/font_size = 32
 text = "Nuevo Personaje"
+horizontal_alignment = 1
 
-[node name="CharacterTitle" type="Label" parent="Margin/Scroll/Content" unique_id=166117063]
+[node name="HSeparator" type="HSeparator" parent="Margin/Content" unique_id=762001531]
 layout_mode = 2
-text = "Selecciona un arquetipo para consultar su salud y habilidad."
 
-[node name="NameRow" type="HBoxContainer" parent="Margin/Scroll/Content" unique_id=969222424]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="CharacterName" type="LineEdit" parent="Margin/Scroll/Content/NameRow" unique_id=93186503]
+[node name="Portraits" type="HBoxContainer" parent="Margin/Content" unique_id=614536889]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-placeholder_text = "Héroe Anónimo (nombre opcional)"
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="CharacterCard" type="PanelContainer" parent="Margin/Content/Portraits" unique_id=982513812]
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_b4va4")
+
+[node name="ActivationPanel" type="Panel" parent="Margin/Content/Portraits/CharacterCard" unique_id=2040452753]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_g2lyi")
+
+[node name="ActivationButton" type="Button" parent="Margin/Content/Portraits/CharacterCard" unique_id=2045198733]
+layout_mode = 2
+offset_transform_enabled = true
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1k7ky")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rv0ca")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7m6y0")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_rv0ca")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_chou0")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_chou0")
+toggle_mode = true
+
+[node name="CharacterTextureRect" type="TextureRect" parent="Margin/Content/Portraits/CharacterCard" unique_id=1554163781]
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_sn2rd")
+stretch_mode = 2
+
+[node name="HeartTextureRect" type="TextureRect" parent="Margin/Content/Portraits/CharacterCard" unique_id=607517443]
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8, 8)
+texture = ExtResource("4_sn2rd")
+
+[node name="HealthLabel" type="Label" parent="Margin/Content/Portraits/CharacterCard/HeartTextureRect" unique_id=744433307]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -6.145096
+offset_right = 7.854904
+offset_bottom = 17.0
+grow_horizontal = 2
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-1, 12)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "12"
+horizontal_alignment = 1
+
+[node name="CharacterCard2" type="PanelContainer" parent="Margin/Content/Portraits" unique_id=1335758547]
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_b4va4")
+
+[node name="ActivationPanel" type="Panel" parent="Margin/Content/Portraits/CharacterCard2" unique_id=1199508629]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_g2lyi")
+
+[node name="ActivationButton" type="Button" parent="Margin/Content/Portraits/CharacterCard2" unique_id=1011526627]
+layout_mode = 2
+offset_transform_enabled = true
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1k7ky")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rv0ca")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7m6y0")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_rv0ca")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_chou0")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_chou0")
+toggle_mode = true
+
+[node name="CharacterTextureRect" type="TextureRect" parent="Margin/Content/Portraits/CharacterCard2" unique_id=1513529502]
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_sn2rd")
+stretch_mode = 2
+
+[node name="HeartTextureRect" type="TextureRect" parent="Margin/Content/Portraits/CharacterCard2" unique_id=1431170194]
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8, 8)
+texture = ExtResource("4_sn2rd")
+
+[node name="HealthLabel" type="Label" parent="Margin/Content/Portraits/CharacterCard2/HeartTextureRect" unique_id=875138455]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -6.145096
+offset_right = 7.854904
+offset_bottom = 17.0
+grow_horizontal = 2
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-1, 12)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "12"
+horizontal_alignment = 1
+
+[node name="CharacterCard3" type="PanelContainer" parent="Margin/Content/Portraits" unique_id=1908896415]
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_b4va4")
+
+[node name="ActivationPanel" type="Panel" parent="Margin/Content/Portraits/CharacterCard3" unique_id=568204343]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_g2lyi")
+
+[node name="ActivationButton" type="Button" parent="Margin/Content/Portraits/CharacterCard3" unique_id=1343489802]
+layout_mode = 2
+offset_transform_enabled = true
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1k7ky")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rv0ca")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7m6y0")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_rv0ca")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_chou0")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_chou0")
+toggle_mode = true
+
+[node name="CharacterTextureRect" type="TextureRect" parent="Margin/Content/Portraits/CharacterCard3" unique_id=1367920007]
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_sn2rd")
+stretch_mode = 2
+
+[node name="HeartTextureRect" type="TextureRect" parent="Margin/Content/Portraits/CharacterCard3" unique_id=1986369942]
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8, 8)
+texture = ExtResource("4_sn2rd")
+
+[node name="HealthLabel" type="Label" parent="Margin/Content/Portraits/CharacterCard3/HeartTextureRect" unique_id=251925874]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -6.145096
+offset_right = 7.854904
+offset_bottom = 17.0
+grow_horizontal = 2
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-1, 12)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "12"
+horizontal_alignment = 1
+
+[node name="CharacterCard4" type="PanelContainer" parent="Margin/Content/Portraits" unique_id=1419000191]
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_b4va4")
+
+[node name="ActivationPanel" type="Panel" parent="Margin/Content/Portraits/CharacterCard4" unique_id=1843476558]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_g2lyi")
+
+[node name="ActivationButton" type="Button" parent="Margin/Content/Portraits/CharacterCard4" unique_id=941631244]
+layout_mode = 2
+offset_transform_enabled = true
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1k7ky")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rv0ca")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7m6y0")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_rv0ca")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_chou0")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_chou0")
+toggle_mode = true
+
+[node name="CharacterTextureRect" type="TextureRect" parent="Margin/Content/Portraits/CharacterCard4" unique_id=1760450733]
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_sn2rd")
+stretch_mode = 2
+
+[node name="HeartTextureRect" type="TextureRect" parent="Margin/Content/Portraits/CharacterCard4" unique_id=1945736723]
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8, 8)
+texture = ExtResource("4_sn2rd")
+
+[node name="HealthLabel" type="Label" parent="Margin/Content/Portraits/CharacterCard4/HeartTextureRect" unique_id=511481137]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -6.145096
+offset_right = 7.854904
+offset_bottom = 17.0
+grow_horizontal = 2
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-1, 12)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "12"
+horizontal_alignment = 1
+
+[node name="CharacterCard5" type="PanelContainer" parent="Margin/Content/Portraits" unique_id=1308008538]
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_b4va4")
+
+[node name="ActivationPanel" type="Panel" parent="Margin/Content/Portraits/CharacterCard5" unique_id=405572889]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_g2lyi")
+
+[node name="ActivationButton" type="Button" parent="Margin/Content/Portraits/CharacterCard5" unique_id=1464693810]
+layout_mode = 2
+offset_transform_enabled = true
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1k7ky")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rv0ca")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7m6y0")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_rv0ca")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_chou0")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_chou0")
+toggle_mode = true
+
+[node name="CharacterTextureRect" type="TextureRect" parent="Margin/Content/Portraits/CharacterCard5" unique_id=1352454313]
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_sn2rd")
+stretch_mode = 2
+
+[node name="HeartTextureRect" type="TextureRect" parent="Margin/Content/Portraits/CharacterCard5" unique_id=1096567806]
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8, 8)
+texture = ExtResource("4_sn2rd")
+
+[node name="HealthLabel" type="Label" parent="Margin/Content/Portraits/CharacterCard5/HeartTextureRect" unique_id=1010659935]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -6.145096
+offset_right = 7.854904
+offset_bottom = 17.0
+grow_horizontal = 2
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-1, 12)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "12"
+horizontal_alignment = 1
+
+[node name="CharacterCard6" type="PanelContainer" parent="Margin/Content/Portraits" unique_id=526613079]
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_b4va4")
+
+[node name="ActivationPanel" type="Panel" parent="Margin/Content/Portraits/CharacterCard6" unique_id=527420315]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_g2lyi")
+
+[node name="ActivationButton" type="Button" parent="Margin/Content/Portraits/CharacterCard6" unique_id=1830880347]
+layout_mode = 2
+offset_transform_enabled = true
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1k7ky")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rv0ca")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7m6y0")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_rv0ca")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_chou0")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_chou0")
+toggle_mode = true
+
+[node name="CharacterTextureRect" type="TextureRect" parent="Margin/Content/Portraits/CharacterCard6" unique_id=447824332]
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_sn2rd")
+stretch_mode = 2
+
+[node name="HeartTextureRect" type="TextureRect" parent="Margin/Content/Portraits/CharacterCard6" unique_id=125452510]
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8, 8)
+texture = ExtResource("4_sn2rd")
+
+[node name="HealthLabel" type="Label" parent="Margin/Content/Portraits/CharacterCard6/HeartTextureRect" unique_id=1892480675]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -6.145096
+offset_right = 7.854904
+offset_bottom = 17.0
+grow_horizontal = 2
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-1, 12)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "12"
+horizontal_alignment = 1
+
+[node name="CharacterCard7" type="PanelContainer" parent="Margin/Content/Portraits" unique_id=825058545]
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_b4va4")
+
+[node name="ActivationPanel" type="Panel" parent="Margin/Content/Portraits/CharacterCard7" unique_id=1854670986]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_g2lyi")
+
+[node name="ActivationButton" type="Button" parent="Margin/Content/Portraits/CharacterCard7" unique_id=1252646260]
+layout_mode = 2
+offset_transform_enabled = true
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1k7ky")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rv0ca")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7m6y0")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_rv0ca")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_chou0")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_chou0")
+toggle_mode = true
+
+[node name="CharacterTextureRect" type="TextureRect" parent="Margin/Content/Portraits/CharacterCard7" unique_id=1095255702]
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_sn2rd")
+stretch_mode = 2
+
+[node name="HeartTextureRect" type="TextureRect" parent="Margin/Content/Portraits/CharacterCard7" unique_id=1033612807]
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8, 8)
+texture = ExtResource("4_sn2rd")
+
+[node name="HealthLabel" type="Label" parent="Margin/Content/Portraits/CharacterCard7/HeartTextureRect" unique_id=820976293]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -6.145096
+offset_right = 7.854904
+offset_bottom = 17.0
+grow_horizontal = 2
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-1, 12)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "12"
+horizontal_alignment = 1
+
+[node name="CharacterCard8" type="PanelContainer" parent="Margin/Content/Portraits" unique_id=1823197774]
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_b4va4")
+
+[node name="ActivationPanel" type="Panel" parent="Margin/Content/Portraits/CharacterCard8" unique_id=323161843]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_g2lyi")
+
+[node name="ActivationButton" type="Button" parent="Margin/Content/Portraits/CharacterCard8" unique_id=1522780551]
+layout_mode = 2
+offset_transform_enabled = true
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1k7ky")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rv0ca")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7m6y0")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_rv0ca")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_chou0")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_chou0")
+toggle_mode = true
+
+[node name="CharacterTextureRect" type="TextureRect" parent="Margin/Content/Portraits/CharacterCard8" unique_id=1512920957]
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_sn2rd")
+stretch_mode = 2
+
+[node name="HeartTextureRect" type="TextureRect" parent="Margin/Content/Portraits/CharacterCard8" unique_id=1717274523]
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8, 8)
+texture = ExtResource("4_sn2rd")
+
+[node name="HealthLabel" type="Label" parent="Margin/Content/Portraits/CharacterCard8/HeartTextureRect" unique_id=1368999269]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -6.145096
+offset_right = 7.854904
+offset_bottom = 17.0
+grow_horizontal = 2
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-1, 12)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "12"
+horizontal_alignment = 1
+
+[node name="CharacterCard9" type="PanelContainer" parent="Margin/Content/Portraits" unique_id=1556495963]
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_b4va4")
+
+[node name="ActivationPanel" type="Panel" parent="Margin/Content/Portraits/CharacterCard9" unique_id=1433743081]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_g2lyi")
+
+[node name="ActivationButton" type="Button" parent="Margin/Content/Portraits/CharacterCard9" unique_id=1766450399]
+layout_mode = 2
+offset_transform_enabled = true
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1k7ky")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rv0ca")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7m6y0")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_rv0ca")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_chou0")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_chou0")
+toggle_mode = true
+
+[node name="CharacterTextureRect" type="TextureRect" parent="Margin/Content/Portraits/CharacterCard9" unique_id=947223479]
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_sn2rd")
+stretch_mode = 2
+
+[node name="HeartTextureRect" type="TextureRect" parent="Margin/Content/Portraits/CharacterCard9" unique_id=669169619]
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8, 8)
+texture = ExtResource("4_sn2rd")
+
+[node name="HealthLabel" type="Label" parent="Margin/Content/Portraits/CharacterCard9/HeartTextureRect" unique_id=143014222]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -6.145096
+offset_right = 7.854904
+offset_bottom = 17.0
+grow_horizontal = 2
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-1, 12)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "12"
+horizontal_alignment = 1
+
+[node name="CharacterCard10" type="PanelContainer" parent="Margin/Content/Portraits" unique_id=119872995]
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_b4va4")
+
+[node name="ActivationPanel" type="Panel" parent="Margin/Content/Portraits/CharacterCard10" unique_id=1171379205]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_g2lyi")
+
+[node name="ActivationButton" type="Button" parent="Margin/Content/Portraits/CharacterCard10" unique_id=680816770]
+layout_mode = 2
+offset_transform_enabled = true
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1k7ky")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rv0ca")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7m6y0")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_rv0ca")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_chou0")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_chou0")
+toggle_mode = true
+
+[node name="CharacterTextureRect" type="TextureRect" parent="Margin/Content/Portraits/CharacterCard10" unique_id=258092984]
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_sn2rd")
+stretch_mode = 2
+
+[node name="HeartTextureRect" type="TextureRect" parent="Margin/Content/Portraits/CharacterCard10" unique_id=1050039854]
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8, 8)
+texture = ExtResource("4_sn2rd")
+
+[node name="HealthLabel" type="Label" parent="Margin/Content/Portraits/CharacterCard10/HeartTextureRect" unique_id=1805778489]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -6.145096
+offset_right = 7.854904
+offset_bottom = 17.0
+grow_horizontal = 2
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-1, 12)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "12"
+horizontal_alignment = 1
+
+[node name="CharacterCard11" type="PanelContainer" parent="Margin/Content/Portraits" unique_id=1173694596]
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_b4va4")
+
+[node name="ActivationPanel" type="Panel" parent="Margin/Content/Portraits/CharacterCard11" unique_id=796526980]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_g2lyi")
+
+[node name="ActivationButton" type="Button" parent="Margin/Content/Portraits/CharacterCard11" unique_id=711269108]
+layout_mode = 2
+offset_transform_enabled = true
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1k7ky")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rv0ca")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7m6y0")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_rv0ca")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_chou0")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_chou0")
+toggle_mode = true
+
+[node name="CharacterTextureRect" type="TextureRect" parent="Margin/Content/Portraits/CharacterCard11" unique_id=594436946]
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_sn2rd")
+stretch_mode = 2
+
+[node name="HeartTextureRect" type="TextureRect" parent="Margin/Content/Portraits/CharacterCard11" unique_id=1159846850]
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8, 8)
+texture = ExtResource("4_sn2rd")
+
+[node name="HealthLabel" type="Label" parent="Margin/Content/Portraits/CharacterCard11/HeartTextureRect" unique_id=640490316]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -6.145096
+offset_right = 7.854904
+offset_bottom = 17.0
+grow_horizontal = 2
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-1, 12)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "12"
+horizontal_alignment = 1
+
+[node name="ArchetypeTitle" type="Label" parent="Margin/Content" unique_id=1033869992]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.83, 0.56, 1)
+theme_override_font_sizes/font_size = 24
+text = "Arquetipo"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Margin/Content" unique_id=700182753]
+layout_mode = 2
+size_flags_horizontal = 4
+alignment = 1
+
+[node name="AbilityTitle2" type="Label" parent="Margin/Content/HBoxContainer" unique_id=701167589]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_colors/font_color = Color(0.95, 0.83, 0.56, 1)
+theme_override_font_sizes/font_size = 18
+text = "Habilidad: "
+horizontal_alignment = 2
+
+[node name="AbilityTitle" type="Label" parent="Margin/Content/HBoxContainer" unique_id=574699044]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_colors/font_color = Color(0.95, 0.83, 0.56, 1)
+theme_override_font_sizes/font_size = 18
+text = "Habilidad"
+
+[node name="Result" type="Label" parent="Margin/Content" unique_id=211844270]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 120)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Descripción"
+autowrap_mode = 3
+
+[node name="NameRow" type="VBoxContainer" parent="Margin/Content" unique_id=1230984177]
+layout_mode = 2
+size_flags_horizontal = 4
+alignment = 1
+
+[node name="CharacterName" type="LineEdit" parent="Margin/Content/NameRow" unique_id=93186503]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 44)
+layout_mode = 2
+size_flags_horizontal = 6
+placeholder_text = "Nombre (opcional)"
 max_length = 40
 
-[node name="Archetype" type="OptionButton" parent="Margin/Scroll/Content/NameRow" unique_id=935255690]
+[node name="Difficulty" type="OptionButton" parent="Margin/Content/NameRow" unique_id=1869175219]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(168, 44)
 layout_mode = 2
-size_flags_horizontal = 3
-tooltip_text = "Elige libremente uno de los once arquetipos."
+tooltip_text = "Dificultad"
 
-[node name="Result" type="Label" parent="Margin/Scroll/Content" unique_id=211844270]
+[node name="Tutorial" type="CheckButton" parent="Margin/Content/NameRow" unique_id=1928500765]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 86)
+custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-theme_override_font_sizes/font_size = 16
-autowrap_mode = 3
+button_pressed = true
+text = "Mostrar tutorial"
 
-[node name="DungeonTitle" type="Label" parent="Margin/Scroll/Content" unique_id=1292659915]
-layout_mode = 2
-text = "Mazmorra inicial"
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Margin/Scroll/Content" unique_id=1250798507]
-layout_mode = 2
-
-[node name="DungeonScroll" type="ScrollContainer" parent="Margin/Scroll/Content/HBoxContainer" unique_id=256972611]
-custom_minimum_size = Vector2(0, 190)
-layout_mode = 2
-size_flags_horizontal = 3
-follow_focus = true
-horizontal_scroll_mode = 0
-
-[node name="DungeonGrid" type="GridContainer" parent="Margin/Scroll/Content/HBoxContainer/DungeonScroll" unique_id=1448060818]
+[node name="Status" type="Label" parent="Margin/Content" unique_id=523828282]
 unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/h_separation = 6
-theme_override_constants/v_separation = 6
-columns = 10
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Margin/Scroll/Content/HBoxContainer" unique_id=2038465936]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Details" type="Label" parent="Margin/Scroll/Content/HBoxContainer/VBoxContainer" unique_id=109347359]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 75)
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.95, 0.83, 0.56, 1)
-theme_override_font_sizes/font_size = 15
-autowrap_mode = 3
-
-[node name="Status" type="Label" parent="Margin/Scroll/Content" unique_id=523828282]
-unique_name_in_owner = true
+visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 13
-text = "Selecciona una mazmorra disponible para comenzar. El nombre es opcional."
 autowrap_mode = 3
 
-[node name="Back" type="Button" parent="Margin/Scroll/Content" unique_id=1708125865]
+[node name="StartCampaign" type="Button" parent="Margin/Content" unique_id=704645255]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(128, 44)
 layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 10
-text = "Volver al menú"
+text = "Comenzar"

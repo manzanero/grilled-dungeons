@@ -1,6 +1,9 @@
 class_name Camera
 extends Node3D
 
+signal map_clicked(screen_position: Vector2)
+signal map_deselected()
+
 @export var level: Level
 @export var target_cell: Cell
 @export var focus_offset: Vector3 = Vector3(0.0, 1.0, 0.0)
@@ -11,11 +14,16 @@ extends Node3D
 @export var orbit_sensitivity: float = 0.005
 @export var follow_speed: float = 10.0
 
+const STICK_ZOOM_STEPS_PER_SECOND = 12.0
+const STICK_ORBIT_PIXELS = Vector2(70.0, -85.0)
+
+var _stick_orbit: float = 0.0
 var yaw: float = 0.0
 var elevation: float = PI / 2.0
 var _focus: Vector3 = Vector3.ZERO
 var _pan_offset: Vector3 = Vector3.ZERO
 var _is_panning: bool = false
+var _pan_distance: float = 0.0
 var _is_orbiting: bool = false
 
 @onready var camera: Camera3D = $Camera3D
@@ -31,10 +39,11 @@ func _process(delta: float) -> void:
 	var return_weight: float = 1.0 - exp(-maxf(follow_speed, 0.1) * delta)
 	_focus = _focus.lerp(_get_focus(), return_weight)
 	if not _is_orbiting:
-		# Return along the shortest angle, without fighting an active drag.
-		yaw = wrapf(lerp_angle(yaw, 0.0, return_weight), -PI, PI)
-		elevation = lerpf(elevation, PI / 2.0, return_weight)
-		if absf(yaw) < 0.0001 and absf(elevation - PI / 2.0) < 0.0001:
+		var target_yaw: float = -STICK_ORBIT_PIXELS.x * _stick_orbit * orbit_sensitivity
+		var target_elevation: float = clampf(PI / 2.0 + STICK_ORBIT_PIXELS.y * absf(_stick_orbit) * orbit_sensitivity, deg_to_rad(25.0), PI / 2.0)
+		yaw = wrapf(lerp_angle(yaw, target_yaw, return_weight), -PI, PI)
+		elevation = lerpf(elevation, target_elevation, return_weight)
+		if is_zero_approx(_stick_orbit) and absf(yaw) < 0.0001 and absf(elevation - PI / 2.0) < 0.0001:
 			yaw = 0.0
 			elevation = PI / 2.0
 	_update_camera()
@@ -46,6 +55,8 @@ func _input(event: InputEvent) -> void:
 		if event.button_index == MOUSE_BUTTON_RIGHT and _is_panning:
 			_is_panning = false
 			_pan_offset = Vector3.ZERO
+			if _pan_distance <= 5.0:
+				map_deselected.emit()
 		elif event.button_index == MOUSE_BUTTON_MIDDLE and _is_orbiting:
 			# _process() blends back to the overhead orientation.
 			_is_orbiting = false
@@ -57,6 +68,7 @@ func _input(event: InputEvent) -> void:
 			yaw -= event.relative.x * orbit_sensitivity
 			elevation = clampf(elevation + event.relative.y * orbit_sensitivity, deg_to_rad(25.0), PI / 2.0)
 		elif _is_panning and event.button_mask & MOUSE_BUTTON_MASK_RIGHT:
+			_pan_distance += event.relative.length()
 			_pan_map(event.position, event.relative)
 		else:
 			return
@@ -69,16 +81,29 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_RIGHT:
 			_is_panning = true
+			_pan_distance = 0.0
+		elif event.button_index == MOUSE_BUTTON_LEFT:
+			map_clicked.emit(event.position)
 		elif event.button_index == MOUSE_BUTTON_MIDDLE:
 			_is_orbiting = true
 		elif event.button_index == MOUSE_BUTTON_WHEEL_UP:
-			distance = clampf(distance - zoom_step, min_distance, max_distance)
+			zoom_by_steps(-1)
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			distance = clampf(distance + zoom_step, min_distance, max_distance)
+			zoom_by_steps(1)
 		else:
 			return
 		_update_camera()
 		get_viewport().set_input_as_handled()
+
+
+func apply_camera_stick(axes: Vector2, delta: float) -> void:
+	_stick_orbit = axes.x
+	if not is_zero_approx(axes.y):
+		zoom_by_steps(axes.y * STICK_ZOOM_STEPS_PER_SECOND * delta)
+
+
+func zoom_by_steps(steps: float) -> void:
+	distance = clampf(distance + zoom_step * steps, min_distance, max_distance)
 
 
 func _pan_map(screen_position: Vector2, relative: Vector2) -> void:

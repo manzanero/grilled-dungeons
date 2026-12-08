@@ -1,0 +1,476 @@
+[gd_scene format=3 uid="uid://6heb0ibm0w6d"]
+
+[ext_resource type="Script" uid="uid://b6n0ejhieo3hr" path="res://ui/dungeon_ui/player_hud.gd" id="1"]
+[ext_resource type="StyleBox" uid="uid://bkunrgew1x54q" path="res://resources/themes/styles_boxes/style_box_flat.tres" id="1_oq3mv"]
+[ext_resource type="PackedScene" uid="uid://cl77ho6d5d2y3" path="res://ui/dungeon_ui/item_card/item_card.tscn" id="3_lil1i"]
+[ext_resource type="StyleBox" uid="uid://druyoehyvxus7" path="res://ui/dungeon_ui/monster_card/monster_box_flat.tres" id="3_msqka"]
+[ext_resource type="Texture2D" uid="uid://covb677qcarg7" path="res://resources/ui/stregth.png" id="3_q8d2b"]
+[ext_resource type="Texture2D" uid="uid://o3uf2lhb5ns2" path="res://resources/ui/hand1.png" id="4_0w6t0"]
+[ext_resource type="Texture2D" uid="uid://b2612016vncq4" path="res://resources/ui/archetypes/0_gnome.png" id="4_0y742"]
+[ext_resource type="Texture2D" uid="uid://bi5l1sno33xkm" path="res://resources/ui/shield.png" id="4_sajxc"]
+[ext_resource type="Texture2D" uid="uid://ce6ojmftvjjth" path="res://resources/ui/hand2.png" id="5_q8d2b"]
+[ext_resource type="Texture2D" uid="uid://bd5cbeh3b7q7h" path="res://resources/ui/armor.png" id="6_sajxc"]
+[ext_resource type="Texture2D" uid="uid://b3kbhvjnrl8sx" path="res://resources/ui/shoes.png" id="7_0y742"]
+[ext_resource type="Texture2D" uid="uid://dnvho6lquhqt4" path="res://resources/ui/backpack.png" id="7_einhp"]
+[ext_resource type="Texture2D" uid="uid://cynig6sgvscen" path="res://resources/ui/ring_silhouette.png" id="13_einhp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3rc7e"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0w6t0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jbmf6"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.5755209, 0.5755209, 0.5755209, 1)
+border_width_left = 4
+border_width_top = 8
+border_width_right = 4
+border_width_bottom = 8
+border_blend = true
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l7i38"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.4192708, 0.4192708, 0.4192708, 1)
+border_width_left = 8
+border_width_top = 16
+border_width_right = 8
+border_width_bottom = 16
+border_color = Color(0.5104166, 0.5104166, 0.5104166, 1)
+border_blend = true
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0y742"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health_background"]
+bg_color = Color(0.16, 0.06, 0.06, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.0625, 0.029220778, 0.029220778, 1)
+border_blend = true
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health_fill"]
+bg_color = Color(0.10597826, 0.40625, 0.20312503, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.36348173, 0.5494791, 0.2933457, 1)
+border_blend = true
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_llf28"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.5755209, 0.5755209, 0.5755209, 1)
+border_width_left = 4
+border_width_top = 8
+border_width_right = 4
+border_width_bottom = 8
+border_blend = true
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7s47e"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0.3307292, 0.12440052, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cg7uj"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.047058824, 0.047058824, 0.047058824, 1)
+border_width_left = 4
+border_width_top = 8
+border_width_right = 4
+border_width_bottom = 8
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6d3ho"]
+
+[node name="PlayerHud" type="PanelContainer" unique_id=1204395260]
+custom_minimum_size = Vector2(204, 0)
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 204.0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("1_oq3mv")
+script = ExtResource("1")
+
+[node name="M" type="MarginContainer" parent="." unique_id=1899428891]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="V" type="VBoxContainer" parent="M" unique_id=911510675]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="NameLabel" type="Label" parent="M/V" unique_id=139954042]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.83, 0.56, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "Jugador"
+autowrap_mode = 3
+
+[node name="ArchetypeLabel" type="Label" parent="M/V" unique_id=384799093]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 14
+text = "Gnomo"
+autowrap_mode = 3
+
+[node name="H" type="HBoxContainer" parent="M/V" unique_id=522856594]
+layout_mode = 2
+alignment = 1
+
+[node name="CharacterCard" type="PanelContainer" parent="M/V/H" unique_id=1244613973]
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(4, 0)
+theme_override_styles/panel = SubResource("StyleBoxEmpty_3rc7e")
+
+[node name="ActivationPanel" type="Panel" parent="M/V/H/CharacterCard" unique_id=1801200129]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_msqka")
+
+[node name="ActivationButton" type="Button" parent="M/V/H/CharacterCard" unique_id=1040693952]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_enabled = true
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_0w6t0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jbmf6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_l7i38")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_l7i38")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_0y742")
+toggle_mode = true
+
+[node name="CharacterTextureRect" type="TextureRect" parent="M/V/H/CharacterCard" unique_id=1732971031]
+unique_name_in_owner = true
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("4_0y742")
+stretch_mode = 2
+
+[node name="M" type="MarginContainer" parent="M/V/H/CharacterCard" unique_id=393678532]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+
+[node name="AbilityLabel" type="Label" parent="M/V/H/CharacterCard/M" unique_id=32026158]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+offset_transform_enabled = true
+theme_override_constants/line_spacing = -4
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "Trampa de rocas"
+autowrap_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="M/V/H" unique_id=1048239522]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="H" type="HBoxContainer" parent="M/V/H/VBoxContainer" unique_id=423480045]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="M/V/H/VBoxContainer/H" unique_id=297836227]
+texture_filter = 3
+layout_mode = 2
+texture = ExtResource("3_q8d2b")
+
+[node name="BonusLabel" type="Label" parent="M/V/H/VBoxContainer/H" unique_id=2129220945]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+theme_override_constants/outline_size = 4
+text = "0"
+
+[node name="H2" type="HBoxContainer" parent="M/V/H/VBoxContainer" unique_id=651583991]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="M/V/H/VBoxContainer/H2" unique_id=14262465]
+texture_filter = 3
+layout_mode = 2
+texture = ExtResource("4_sajxc")
+
+[node name="ArmorLabel" type="Label" parent="M/V/H/VBoxContainer/H2" unique_id=183226539]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+theme_override_constants/outline_size = 4
+text = "10"
+
+[node name="HealthBar" type="ProgressBar" parent="M/V" unique_id=1824755657]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_health_background")
+theme_override_styles/fill = SubResource("StyleBoxFlat_health_fill")
+max_value = 20.0
+step = 1.0
+value = 10.0
+show_percentage = false
+
+[node name="H" type="HBoxContainer" parent="M/V/HealthBar" unique_id=1383947187]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="CurrentHealthLabel" type="Label" parent="M/V/HealthBar/H" unique_id=37181905]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "0"
+
+[node name="HealthSeparatorLabel" type="Label" parent="M/V/HealthBar/H" unique_id=41531540]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "/"
+
+[node name="MaxHealthLabel" type="Label" parent="M/V/HealthBar/H" unique_id=1503837934]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "20"
+
+[node name="H2" type="HBoxContainer" parent="M/V" unique_id=2021278076]
+layout_mode = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="M/V/H2" unique_id=292462831]
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("7_einhp")
+stretch_mode = 3
+
+[node name="Hand1Container" type="PanelContainer" parent="M/V/H2" unique_id=1108861143]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_llf28")
+
+[node name="Hand1ActivatedPanel" type="Panel" parent="M/V/H2/Hand1Container" unique_id=364304215]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7s47e")
+
+[node name="TextureRect" type="TextureRect" parent="M/V/H2/Hand1Container" unique_id=1405087235]
+texture_filter = 3
+layout_mode = 2
+texture = ExtResource("4_0w6t0")
+stretch_mode = 3
+
+[node name="Hand2Container" type="PanelContainer" parent="M/V/H2" unique_id=691762089]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_llf28")
+
+[node name="Hand2ActivatedPanel" type="Panel" parent="M/V/H2/Hand2Container" unique_id=1122648111]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7s47e")
+
+[node name="TextureRect" type="TextureRect" parent="M/V/H2/Hand2Container" unique_id=941306581]
+texture_filter = 3
+layout_mode = 2
+texture = ExtResource("5_q8d2b")
+
+[node name="ArmorContainer" type="PanelContainer" parent="M/V/H2" unique_id=749676855]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_llf28")
+
+[node name="ArmorActivatedPanel" type="Panel" parent="M/V/H2/ArmorContainer" unique_id=493475917]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7s47e")
+
+[node name="TextureRect" type="TextureRect" parent="M/V/H2/ArmorContainer" unique_id=865617556]
+texture_filter = 3
+layout_mode = 2
+texture = ExtResource("6_sajxc")
+stretch_mode = 2
+
+[node name="ShoesContainer" type="PanelContainer" parent="M/V/H2" unique_id=828909643]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_llf28")
+
+[node name="ShoesActivatedPanel" type="Panel" parent="M/V/H2/ShoesContainer" unique_id=1475569240]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7s47e")
+
+[node name="TextureRect" type="TextureRect" parent="M/V/H2/ShoesContainer" unique_id=117273914]
+texture_filter = 3
+layout_mode = 2
+texture = ExtResource("7_0y742")
+stretch_mode = 3
+
+[node name="C" type="PanelContainer" parent="M/V" unique_id=1809428936]
+custom_minimum_size = Vector2(0, 372)
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxFlat_cg7uj")
+
+[node name="M" type="MarginContainer" parent="M/V/C" unique_id=1626176699]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="InventoryContainer" type="HFlowContainer" parent="M/V/C/M" unique_id=221661494]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ItemCard" parent="M/V/C/M/InventoryContainer" unique_id=2129205967 instance=ExtResource("3_lil1i")]
+layout_mode = 2
+
+[node name="ItemCard2" parent="M/V/C/M/InventoryContainer" unique_id=538425487 instance=ExtResource("3_lil1i")]
+layout_mode = 2
+
+[node name="ItemCard3" parent="M/V/C/M/InventoryContainer" unique_id=1879332851 instance=ExtResource("3_lil1i")]
+layout_mode = 2
+
+[node name="ItemCard4" parent="M/V/C/M/InventoryContainer" unique_id=525964501 instance=ExtResource("3_lil1i")]
+layout_mode = 2
+
+[node name="ItemCard5" parent="M/V/C/M/InventoryContainer" unique_id=1275524755 instance=ExtResource("3_lil1i")]
+layout_mode = 2
+
+[node name="ItemCard6" parent="M/V/C/M/InventoryContainer" unique_id=2028803703 instance=ExtResource("3_lil1i")]
+layout_mode = 2
+
+[node name="ItemCard7" parent="M/V/C/M/InventoryContainer" unique_id=1570819912 instance=ExtResource("3_lil1i")]
+layout_mode = 2
+
+[node name="ItemCard8" parent="M/V/C/M/InventoryContainer" unique_id=1343675038 instance=ExtResource("3_lil1i")]
+layout_mode = 2
+
+[node name="H3" type="Control" parent="M/V" unique_id=664817941]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="RingContainer" type="PanelContainer" parent="M/V/H3" unique_id=570069881]
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 0
+offset_left = 4.0
+offset_right = 92.0
+offset_bottom = 88.0
+size_flags_horizontal = 10
+theme_override_styles/panel = SubResource("StyleBoxFlat_cg7uj")
+
+[node name="RingCard" parent="M/V/H3/RingContainer" unique_id=1023179585 instance=ExtResource("3_lil1i")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="M/V/H3/RingContainer" unique_id=98583365]
+modulate = Color(0, 0, 0, 1)
+texture_filter = 3
+layout_mode = 2
+texture = ExtResource("13_einhp")
+stretch_mode = 3
+
+[node name="BearContainer" type="PanelContainer" parent="M/V/H3" unique_id=1303810498]
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 0
+offset_left = 96.0
+offset_right = 184.0
+offset_bottom = 88.0
+size_flags_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_6d3ho")
+
+[node name="BearsCard" parent="M/V/H3/BearContainer" unique_id=942895694 instance=ExtResource("3_lil1i")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2

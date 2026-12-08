@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bt0ud7oo56tt2"
 path.s3tc="res://.godot/imported/custom_dice_example-texture.svg-84cd1aaa4e0c10baedc94b7345d4e501.s3tc.ctex"
+path.etc2="res://.godot/imported/custom_dice_example-texture.svg-84cd1aaa4e0c10baedc94b7345d4e501.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://addons/dice_roller/examples/dice_roler/custom_dice_example/custom_dice_example-texture.svg"
-dest_files=["res://.godot/imported/custom_dice_example-texture.svg-84cd1aaa4e0c10baedc94b7345d4e501.s3tc.ctex"]
+dest_files=["res://.godot/imported/custom_dice_example-texture.svg-84cd1aaa4e0c10baedc94b7345d4e501.s3tc.ctex", "res://.godot/imported/custom_dice_example-texture.svg-84cd1aaa4e0c10baedc94b7345d4e501.etc2.ctex"]
 
 [params]
 

@@ -1,0 +1,43 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://ui/dungeon_ui/dungeon_modal.tscn" id="1"]
+[ext_resource type="Script" path="res://ui/dungeon_ui/dungeon_dialog.gd" id="2"]
+
+[node name="DungeonDialog" instance=ExtResource("1")]
+script = ExtResource("2")
+overlay_layer = 80
+
+[node name="DialogTitle" type="Label" parent="Layer/Shade/Center/Frame/Panel/Margin/Content" index="0"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ModalTitle"
+theme_override_colors/font_color = Color(0.95, 0.83, 0.56, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="DialogMessage" type="Label" parent="Layer/Shade/Center/Frame/Panel/Margin/Content" index="1"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Extra" type="VBoxContainer" parent="Layer/Shade/Center/Frame/Panel/Margin/Content" index="2"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Buttons" type="HBoxContainer" parent="Layer/Shade/Center/Frame/Panel/Margin/Content" index="3"]
+layout_mode = 2
+alignment = 1
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="DialogCancel" type="Button" parent="Layer/Shade/Center/Frame/Panel/Margin/Content/Buttons"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(110, 40)
+layout_mode = 2
+
+[node name="DialogOk" type="Button" parent="Layer/Shade/Center/Frame/Panel/Margin/Content/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 40)
+layout_mode = 2

@@ -23,7 +23,68 @@ enum RoomContent {
 	PIT,  # 8
 	TREASSURE,  # 9
 	HEALING_POOL,  # 10
+	VINES,  # 11, 
 }
+
+
+const CONTENT_TEXTURES = {
+	RoomContent.MONSTER: preload("res://resources/ui/monster.png"),
+	RoomContent.SPRING_TRAP: preload("res://resources/ui/cepo.png"),
+	RoomContent.SPEAR_TRAP: preload("res://resources/ui/spears.png"),
+	RoomContent.BLADE_TRAP: preload("res://resources/ui/blades.png"),
+	RoomContent.FIRE_TRAP: preload("res://resources/ui/fire.png"),
+	RoomContent.GAS_HAZARD: preload("res://resources/ui/gas.png"),
+	RoomContent.ACID_FOG_HAZARD: preload("res://resources/ui/acid.png"),
+	RoomContent.PIT: preload("res://resources/ui/pit.png"),
+	RoomContent.TREASSURE: preload("res://resources/ui/chest.png"),
+	RoomContent.HEALING_POOL: preload("res://resources/ui/pool.png"),
+	RoomContent.VINES: preload("res://resources/ui/vines.png"),
+}
+
+
+const CONTENT_DAMAGES = {
+	RoomContent.SPRING_TRAP: 1,
+	RoomContent.SPEAR_TRAP: 2,
+	RoomContent.BLADE_TRAP: 3,
+	RoomContent.FIRE_TRAP: 4,
+	RoomContent.GAS_HAZARD: 1,
+	RoomContent.ACID_FOG_HAZARD: 2,
+	RoomContent.PIT: 99,
+}
+
+
+static func get_content_texture(content: RoomContent) -> Texture2D:
+	return CONTENT_TEXTURES.get(content) as Texture2D
+
+
+static func get_content_damage(content: RoomContent) -> int:
+	return CONTENT_DAMAGES.get(content, 0)
+
+
+static func environment_name(content: RoomContent) -> String:
+	return {RoomContent.SPRING_TRAP: "Trampa de cepo", RoomContent.SPEAR_TRAP: "Trampa de lanzas", RoomContent.BLADE_TRAP: "Trampa de cuchillas", RoomContent.FIRE_TRAP: "Trampa de fuego", RoomContent.GAS_HAZARD: "Gas", RoomContent.ACID_FOG_HAZARD: "Niebla ácida", RoomContent.PIT: "Foso", RoomContent.VINES: "Enredaderas"}.get(content, "Entorno")
+
+
+static func requires_environment_roll(content: RoomContent) -> bool:
+	return (content >= RoomContent.SPRING_TRAP and content <= RoomContent.FIRE_TRAP) or content == RoomContent.PIT or content == RoomContent.VINES
+
+
+static func environment_damage(content: RoomContent, face: int = 0) -> int:
+	if content == RoomContent.VINES:
+		return face
+	if content >= RoomContent.SPRING_TRAP and content <= RoomContent.FIRE_TRAP:
+		return get_content_damage(content) if face <= 2 else 0
+	if content == RoomContent.GAS_HAZARD or content == RoomContent.ACID_FOG_HAZARD:
+		return get_content_damage(content)
+	return 0
+
+
+static func environment_kills(content: RoomContent, face: int) -> bool:
+	return content == RoomContent.PIT and face <= 2
+
+
+static func is_automatically_consumed(content: RoomContent) -> bool:
+	return content >= RoomContent.SPRING_TRAP and content <= RoomContent.PIT
 
 
 class RoomDefinition:

@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://ui/dungeon_ui/dungeon_ui.tscn" id="1"]
+[ext_resource type="Script" path="res://tests/ranged_lethal_loot_preview.gd" id="2"]
+
+[node name="RangedLethalLootPreview" instance=ExtResource("1")]
+script = ExtResource("2")

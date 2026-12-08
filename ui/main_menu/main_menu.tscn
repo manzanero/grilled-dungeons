@@ -2,85 +2,6 @@
 
 [ext_resource type="Script" uid="uid://c7y8jnm5e6ge1" path="res://ui/main_menu/main_menu.gd" id="1_4rttd"]
 
-[sub_resource type="StyleBoxFlat" id="Style_disabled"]
-content_margin_left = 24.0
-content_margin_top = 12.0
-content_margin_right = 24.0
-content_margin_bottom = 12.0
-bg_color = Color(0.065, 0.075, 0.09, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="Style_focus"]
-bg_color = Color(0, 0, 0, 0)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.85, 0.65, 0.3, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="Style_hover"]
-content_margin_left = 24.0
-content_margin_top = 12.0
-content_margin_right = 24.0
-content_margin_bottom = 12.0
-bg_color = Color(0.18, 0.16, 0.115, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.85, 0.65, 0.3, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="Style_normal"]
-content_margin_left = 24.0
-content_margin_top = 12.0
-content_margin_right = 24.0
-content_margin_bottom = 12.0
-bg_color = Color(0.09, 0.105, 0.13, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.3, 0.29, 0.25, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="Theme" id="Theme_menu"]
-default_font_size = 20
-Button/colors/font_color = Color(0.92, 0.88, 0.78, 1)
-Button/colors/font_disabled_color = Color(0.38, 0.4, 0.44, 1)
-Button/colors/font_focus_color = Color(1, 0.88, 0.55, 1)
-Button/colors/font_hover_color = Color(1, 0.88, 0.55, 1)
-Button/styles/disabled = SubResource("Style_disabled")
-Button/styles/focus = SubResource("Style_focus")
-Button/styles/hover = SubResource("Style_hover")
-Button/styles/normal = SubResource("Style_normal")
-Button/styles/pressed = SubResource("Style_hover")
-
-[sub_resource type="StyleBoxFlat" id="Style_panel"]
-content_margin_left = 32.0
-content_margin_top = 32.0
-content_margin_right = 32.0
-content_margin_bottom = 32.0
-bg_color = Color(0.055, 0.065, 0.085, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.65, 0.49, 0.23, 1)
-
 [node name="MainMenu" type="Control" unique_id=439015388]
 layout_mode = 3
 anchors_preset = 15
@@ -88,7 +9,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = SubResource("Theme_menu")
 script = ExtResource("1_4rttd")
 
 [node name="Background" type="ColorRect" parent="." unique_id=2054335908]
@@ -99,7 +19,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.025, 0.032, 0.045, 1)
+color = Color(0.043137256, 0.047058824, 0.047058824, 1)
 
 [node name="Center" type="CenterContainer" parent="." unique_id=2020238960]
 layout_mode = 1
@@ -114,13 +34,6 @@ custom_minimum_size = Vector2(380, 0)
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Eyebrow" type="Label" parent="Center/Menu" unique_id=1113226779]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.7, 0.55, 0.3, 1)
-theme_override_font_sizes/font_size = 14
-text = "EXPLORA · DESCUBRE · SOBREVIVE"
-horizontal_alignment = 1
-
 [node name="Title" type="Label" parent="Center/Menu" unique_id=760909216]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.83, 0.56, 1)
@@ -128,11 +41,11 @@ theme_override_font_sizes/font_size = 42
 text = "GRILLED DUNGEONS"
 horizontal_alignment = 1
 
-[node name="Subtitle" type="Label" parent="Center/Menu" unique_id=2052896997]
+[node name="Title2" type="Label" parent="Center/Menu" unique_id=1529112993]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.5, 0.54, 0.6, 1)
-theme_override_font_sizes/font_size = 16
-text = "Cada casilla guarda un secreto."
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.3489583, 0.3489583, 0.3489583, 1)
+text = "v0.1.0"
 horizontal_alignment = 1
 
 [node name="Spacer" type="Control" parent="Center/Menu" unique_id=538211943]
@@ -140,8 +53,8 @@ custom_minimum_size = Vector2(0, 18)
 layout_mode = 2
 
 [node name="Continue" type="Button" parent="Center/Menu" unique_id=549162044]
+unique_name_in_owner = true
 layout_mode = 2
-tooltip_text = "Disponible cuando exista una partida guardada."
 disabled = true
 text = "Continuar"
 
@@ -151,8 +64,8 @@ layout_mode = 2
 text = "Nueva partida"
 
 [node name="LoadGame" type="Button" parent="Center/Menu" unique_id=2145581201]
+unique_name_in_owner = true
 layout_mode = 2
-tooltip_text = "El sistema de guardado y carga está pendiente."
 disabled = true
 text = "Cargar partida"
 
@@ -162,11 +75,13 @@ layout_mode = 2
 text = "Créditos"
 
 [node name="Exit" type="Button" parent="Center/Menu" unique_id=881432474]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Salir"
 
 [node name="Status" type="Label" parent="Center/Menu" unique_id=2104137800]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.55, 0.58, 0.63, 1)
@@ -189,28 +104,35 @@ offset_right = 240.0
 offset_bottom = 125.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("Style_panel")
 
-[node name="Content" type="VBoxContainer" parent="CreditsPanel" unique_id=519717108]
+[node name="Margin" type="MarginContainer" parent="CreditsPanel" unique_id=638654066]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="Content" type="VBoxContainer" parent="CreditsPanel/Margin" unique_id=519717108]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="Title" type="Label" parent="CreditsPanel/Content" unique_id=535217643]
+[node name="Title" type="Label" parent="CreditsPanel/Margin/Content" unique_id=535217643]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.83, 0.56, 1)
 text = "Créditos"
 horizontal_alignment = 1
 
-[node name="Text" type="Label" parent="CreditsPanel/Content" unique_id=713111069]
+[node name="Text" type="Label" parent="CreditsPanel/Margin/Content" unique_id=713111069]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "Grilled Dungeons
-Desarrollado con Godot
 
-Créditos del equipo y recursos pendientes."
+Programación · Alejandro Manzanero Sobrado
+QA · Nuria del Amo Martínez
+"
 horizontal_alignment = 1
 
-[node name="CloseCredits" type="Button" parent="CreditsPanel/Content" unique_id=1334998965]
+[node name="CloseCredits" type="Button" parent="CreditsPanel/Margin/Content" unique_id=1334998965]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Volver"
@@ -218,4 +140,4 @@ text = "Volver"
 [connection signal="pressed" from="Center/Menu/NewGame" to="." method="_on_new_game_pressed"]
 [connection signal="pressed" from="Center/Menu/Credits" to="." method="_on_credits_pressed"]
 [connection signal="pressed" from="Center/Menu/Exit" to="." method="_on_exit_pressed"]
-[connection signal="pressed" from="CreditsPanel/Content/CloseCredits" to="." method="_on_close_credits_pressed"]
+[connection signal="pressed" from="CreditsPanel/Margin/Content/CloseCredits" to="." method="_on_close_credits_pressed"]

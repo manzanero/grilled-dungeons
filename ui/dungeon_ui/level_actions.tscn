@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://bfmyoxrd45h73"]
+
+[ext_resource type="Script" uid="uid://ck6v3crgp0vjm" path="res://ui/dungeon_ui/level_actions.gd" id="1"]
+[ext_resource type="PackedScene" path="res://ui/dungeon_ui/dungeon_abandonment.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://cs2l12c5wrcn0" path="res://ui/dungeon_ui/pause_menu.tscn" id="3"]
+
+[ext_resource type="PackedScene" path="res://ui/dungeon_ui/dungeon_dialog.tscn" id="Dialog"]
+
+[ext_resource type="PackedScene" path="res://ui/dungeon_ui/checkpoint_picker.tscn" id="Picker"]
+
+[node name="LevelActions" type="Node" unique_id=1040685344]
+process_mode = 3
+script = ExtResource("1")
+
+[node name="PauseMenu" parent="." unique_id=1958519837 instance=ExtResource("3")]
+visible = false
+
+[node name="Confirmation" parent="." unique_id=90618758 instance=ExtResource("Dialog")]
+panel_width = 468.0
+title = "Confirmación"
+ok_button_text = "Confirmar"
+cancel_button_text = "Cancelar"
+
+[node name="CheckpointPicker" parent="." instance=ExtResource("Picker")]
+
+[node name="CheckpointConfirmation" parent="." instance=ExtResource("Dialog")]
+overlay_layer = 85
+cancel_button_text = "Cancelar"
+
+[node name="QuitConfirmation" parent="." instance=ExtResource("Dialog")]
+overlay_layer = 110
+panel_width = 468.0
+title = "Cerrar juego"
+dialog_text = "¿Cerrar el juego?
+Se perderá el progreso de esta mazmorra."
+ok_button_text = "Cerrar juego"
+cancel_button_text = "Cancelar"
+
+[node name="Defeat" parent="." unique_id=766869762 instance=ExtResource("Dialog")]
+title = "Has muerto"
+ok_button_text = "Volver al menú"
+dialog_text = "Has muerto. Tu aventura ha terminado.
+Vuelve al menú principal para comenzar una nueva partida."
+allow_cancel = false
+
+[node name="Abandonment" parent="." unique_id=709064038 instance=ExtResource("2")]
+
+[node name="Error" parent="." unique_id=1321677426 instance=ExtResource("Dialog")]
+title = "No se pudo realizar la acción"
+ok_button_text = "Aceptar"

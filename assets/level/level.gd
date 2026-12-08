@@ -6,14 +6,13 @@ const GRID_SIZE: int = 10
 const CELL_SIZE: float = 5.0
 
 @export var dungeon_id: int = 1
+var dungeon_variant: int = 1
 
 var cells: Dictionary[Vector2i, Cell] = {}
 var current_cell: Cell
 var start_position: Vector2i = Vector2i(-1, -1)
 var exit_position: Vector2i = Vector2i(-1, -1)
 var metadata: Dictionary = {}
-
-const DEFINITION = preload("res://data/dungeon_definition.gd")
 
 @onready var cells_parent: Node3D = $Cells
 
@@ -22,8 +21,10 @@ func _ready() -> void:
 	pass
 
 
-func initialize(new_dungeon_id: int = 1) -> bool:
-	metadata = DEFINITION.load_dungeon(new_dungeon_id)
+func initialize(new_dungeon_id: int = 1, new_dungeon_variant: int = 1) -> bool:
+	metadata = DungeonDefinition.load_dungeon(new_dungeon_id, new_dungeon_variant)
+	if metadata.is_empty():
+		return false
 	
 	var lines: PackedStringArray = metadata.grid.split("\n", true)
 	
@@ -31,11 +32,15 @@ func initialize(new_dungeon_id: int = 1) -> bool:
 	if lines.size() == GRID_SIZE + 1 and lines[-1].is_empty():
 		lines.remove_at(lines.size() - 1)
 		
+	if lines.size() != GRID_SIZE:
+		return false
 	var parsed_rows: Array[PackedStringArray] = []
 	var parsed_start: Vector2i = Vector2i(-1, -1)
 	var parsed_exit: Vector2i = Vector2i(-1, -1)
 	for z: int in range(GRID_SIZE):
 		var fields: PackedStringArray = lines[z].split("\t", true)			
+		if fields.size() != GRID_SIZE:
+			return false
 		parsed_rows.append(fields)
 		for x: int in range(GRID_SIZE):
 			if fields[x] == "I":
@@ -43,7 +48,10 @@ func initialize(new_dungeon_id: int = 1) -> bool:
 			elif fields[x] == "E":
 				parsed_exit = Vector2i(x, z)
 				
+	if parsed_start.x < 0 or parsed_exit.x < 0:
+		return false
 	dungeon_id = new_dungeon_id
+	dungeon_variant = new_dungeon_variant
 	start_position = parsed_start
 	exit_position = parsed_exit
 	
@@ -56,6 +64,7 @@ func initialize(new_dungeon_id: int = 1) -> bool:
 			var cell_type: int = _type_for_symbol(symbol, coordinates)
 			var cell: Cell = CELL_SCENE.instantiate() as Cell
 			cell.name = "Cell_%d_%d" % [x, z]
+			cell.grid_position = coordinates
 			cell.position = Vector3(x * CELL_SIZE, 0.0, z * CELL_SIZE)
 			cell.is_start = symbol == "I"
 			cell.is_exit = symbol == "E"

@@ -2,10 +2,34 @@ class_name DungeonDefinition
 extends RefCounted
 
 
-static func load_dungeon(id: int) -> Dictionary:
+const LEVEL_COUNT = 5
+const MAP_DIRECTORY = "res://resources/dungeons"
+
+
+static func variants_for_level(id: int) -> Array[int]:
+	var variants: Array[int] = []
+	if id < 1 or id > LEVEL_COUNT:
+		return variants
+	for file: String in DirAccess.get_files_at(MAP_DIRECTORY):
+		if not file.ends_with(".txt"):
+			continue
+		var parts: PackedStringArray = file.get_basename().split("-")
+		if parts.size() != 2 or parts[0] != str(id) or not parts[1].is_valid_int():
+			continue
+		var variant: int = parts[1].to_int()
+		if variant > 0 and parts[1] == str(variant):
+			variants.append(variant)
+	variants.sort()
+	return variants
+
+
+static func load_dungeon(id: int, variant: int = 1) -> Dictionary:
+	if id < 1 or id > LEVEL_COUNT or variant < 1:
+		return {}
+	var path: String = "%s/%d-%d.txt" % [MAP_DIRECTORY, id, variant]
+	if not FileAccess.file_exists(path):
+		return {}
 	var result: Dictionary = {"theme": 0, "starting_item": 0, "rooms": {}, "monsters": {}}
-	
-	var path: String = "res://resources/dungeons/%d.txt" % id
 	var text: String = FileAccess.get_file_as_string(path).replace("\r", "")
 	var grid_lines: PackedStringArray = []
 	for line: String in text.split("\n", true):
@@ -32,6 +56,8 @@ static func load_dungeon(id: int) -> Dictionary:
 				"index": fields[0].to_int(), 
 				"content": fields[1].to_int(), 
 				"count": fields[2].to_int(),
+				"used": 0,
+				"consumed": 0,
 			}
 			result["rooms"][roll] = entry
 			
@@ -59,26 +85,29 @@ static func available(room_definition: Dictionary) -> bool:
 	var used := int(room_definition.get("used", 0))
 	return count == 0 or used < count
 
+static func resolve_roll(table: Dictionary, rolled_value: int) -> int:
+	if rolled_value < 2 or rolled_value > 12:
+		return 0
+	# At most one complete lap; missing entries are not unlimited entries.
+	for offset: int in range(11):
+		var candidate: int = 2 + posmod(rolled_value - 2 + offset, 11)
+		if table.has(candidate) and available(table[candidate]):
+			return candidate
+	return 0
+
+
 static func probability(table: Dictionary, roll: int) -> float:
-	if not available(table.get(roll, {})):
+	if not table.has(roll) or not available(table[roll]):
 		return 0.0
-	var total: int = 0
+	var outcomes: int = 0
 	for value: int in range(2, 13):
-		if available(table.get(value, {})):
-			total += weight(value)
-	return 100.0 * weight(roll) / total if total > 0 else 0.0
+		if resolve_roll(table, value) == roll:
+			outcomes += weight(value)
+	return 100.0 * outcomes / 36.0
 
 static func get_roll(roll_pool: Dictionary) -> int:
-	var any_available: bool = false
-	for value: int in range(2, 13):
-		if available(roll_pool.get(value, {})):
-			any_available = true
-	if not any_available:
+	# Legacy non-physical caller: one 2d6 roll, then the same circular rule.
+	if resolve_roll(roll_pool, 2) == 0:
 		return 0
-		
-	# Real 2d6 rejection sampling: reroll exhausted types.
-	while true:
-		var roll: int = randi_range(1, 6) + randi_range(1, 6)
-		if available(roll_pool.get(roll, {})):
-			return roll
-	return 0
+	var roll: int = randi_range(1, 6) + randi_range(1, 6)
+	return resolve_roll(roll_pool, roll)

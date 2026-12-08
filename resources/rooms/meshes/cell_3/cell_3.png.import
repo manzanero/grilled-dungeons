@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cct7xmgbg1kcg"
 path.s3tc="res://.godot/imported/cell_3.png-a17ab5a07bb07327baa292744e1088a7.s3tc.ctex"
+path.etc2="res://.godot/imported/cell_3.png-a17ab5a07bb07327baa292744e1088a7.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://resources/rooms/meshes/cell_3/cell_3.png"
-dest_files=["res://.godot/imported/cell_3.png-a17ab5a07bb07327baa292744e1088a7.s3tc.ctex"]
+dest_files=["res://.godot/imported/cell_3.png-a17ab5a07bb07327baa292744e1088a7.s3tc.ctex", "res://.godot/imported/cell_3.png-a17ab5a07bb07327baa292744e1088a7.etc2.ctex"]
 
 [params]
 

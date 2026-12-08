@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://ui/dungeon_ui/escape_confirmation.gd" id="1"]
+
+[ext_resource type="PackedScene" path="res://ui/dungeon_ui/dungeon_dialog.tscn" id="Dialog"]
+
+[node name="EscapeConfirmation" instance=ExtResource("Dialog")]
+panel_width = 488.0
+title = "Confirmar huida"
+ok_button_text = "Huir"
+cancel_button_text = "Seguir combatiendo"
+script = ExtResource("1")

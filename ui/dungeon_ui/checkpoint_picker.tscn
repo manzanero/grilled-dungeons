@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://ui/dungeon_ui/dungeon_dialog.tscn" id="1"]
+[ext_resource type="Script" path="res://ui/dungeon_ui/checkpoint_picker.gd" id="2"]
+
+[node name="CheckpointPicker" instance=ExtResource("1")]
+script = ExtResource("2")
+overlay_layer = 82
+panel_width = 468.0

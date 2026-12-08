@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://ui/dice/dice_tray_roller.gd" id="1"]
+[ext_resource type="PackedScene" path="res://addons/dice_roller/roller_box/roller_box.tscn" id="2"]
+
+[node name="Roller" type="Node3D"]
+script = ExtResource("1")
+interactive = false
+
+[node name="RollerBox" parent="." instance=ExtResource("2")]

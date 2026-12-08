@@ -2,25 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://di1a3w4ur6v7a" path="res://resources/lfs/monsters/field/field_512.png" id="1_cpow3"]
 [ext_resource type="Script" uid="uid://c0jisd3tilyub" path="res://ui/dungeon_ui/monster_card/monster_card.gd" id="1_fi80b"]
+[ext_resource type="StyleBox" uid="uid://druyoehyvxus7" path="res://ui/dungeon_ui/monster_card/monster_box_flat.tres" id="1_vyo1m"]
 [ext_resource type="Texture2D" uid="uid://cbw155jbe8upe" path="res://resources/ui/heart.png" id="3_76bqs"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7s47e"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-bg_color = Color(0.16666669, 0.16666669, 0.16666669, 1)
-border_width_left = 2
-border_width_top = 4
-border_width_right = 2
-border_width_bottom = 4
-border_color = Color(0.24739581, 0.24739581, 0.24739581, 1)
-border_blend = true
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-corner_detail = 4
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uey4j"]
 content_margin_left = 0.0
@@ -62,34 +45,8 @@ corner_detail = 5
 custom_minimum_size = Vector2(64, 64)
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_styles/panel = SubResource("StyleBoxFlat_7s47e")
+theme_override_styles/panel = ExtResource("1_vyo1m")
 script = ExtResource("1_fi80b")
-
-[node name="M" type="MarginContainer" parent="." unique_id=514759218]
-layout_mode = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_right = 4
-
-[node name="MonsterNameLabel" type="Label" parent="M" unique_id=1409969037]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 1
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, 4)
-theme_override_constants/line_spacing = -4
-theme_override_font_sizes/font_size = 8
-text = "Gólem de hierro"
-autowrap_mode = 3
-
-[node name="MonsterDamageLabel" type="Label" parent="." unique_id=1105529051]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 8
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, -4)
-theme_override_font_sizes/font_size = 12
-text = "2🎲 + 1"
 
 [node name="P" type="PanelContainer" parent="." unique_id=441029389]
 custom_minimum_size = Vector2(20, 20)
@@ -115,7 +72,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 offset_transform_enabled = true
-offset_transform_position = Vector2(-4, 0)
+offset_transform_position = Vector2(-4, 4)
 texture = ExtResource("1_cpow3")
 
 [node name="HeartTextureRect" type="TextureRect" parent="." unique_id=1759462339]
@@ -125,7 +82,7 @@ layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
 offset_transform_enabled = true
-offset_transform_position = Vector2(-6, -6)
+offset_transform_position = Vector2(-6, -1)
 texture = ExtResource("3_76bqs")
 
 [node name="MonsterHealthLabel" type="Label" parent="HeartTextureRect" unique_id=1179749331]
@@ -134,16 +91,46 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -6.0
-offset_right = 8.0
+offset_left = -6.145096
+offset_right = 7.854904
 offset_bottom = 17.0
 grow_horizontal = 2
 size_flags_vertical = 0
 offset_transform_enabled = true
-offset_transform_position = Vector2(-1, 13)
-theme_override_font_sizes/font_size = 12
+offset_transform_position = Vector2(-1, 12)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
 text = "12"
 horizontal_alignment = 1
+
+[node name="M" type="MarginContainer" parent="." unique_id=514759218]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = -1
+theme_override_constants/margin_right = 4
+
+[node name="MonsterNameLabel" type="Label" parent="M" unique_id=1409969037]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 3)
+theme_override_constants/line_spacing = -4
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "Gólem de hierro"
+autowrap_mode = 3
+
+[node name="MonsterDamageLabel" type="Label" parent="M" unique_id=1105529051]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -3)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "2d6 + 1"
 
 [node name="H" type="HBoxContainer" parent="." unique_id=15847053]
 layout_mode = 2
@@ -153,7 +140,7 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(0, 16)
 theme_override_constants/separation = 0
 
-[node name="UseCheck1Panel" type="PanelContainer" parent="H" unique_id=1531444748]
+[node name="UseCheck1Panel" type="Panel" parent="H" unique_id=1716565870]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
@@ -164,22 +151,26 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_2xfs3")
 
 [node name="UseCheck1Label" type="Label" parent="H/UseCheck1Panel" unique_id=1840834303]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_vertical = 1
-offset_transform_position = Vector2(0, 8)
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -1)
 theme_override_colors/font_color = Color(0.4392157, 0.02745098, 0.02745098, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
 theme_override_constants/shadow_outline_size = 1
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 20
 text = "X"
 horizontal_alignment = 1
-vertical_alignment = 1
-resize_font_to_fit = true
 
-[node name="UseCheck2Panel" type="PanelContainer" parent="H" unique_id=863036224]
+[node name="UseCheck2Panel" type="Panel" parent="H" unique_id=632952044]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
@@ -188,44 +179,53 @@ size_flags_vertical = 0
 offset_transform_position = Vector2(0, -12)
 theme_override_styles/panel = SubResource("StyleBoxFlat_2xfs3")
 
-[node name="UseCheck2Label" type="Label" parent="H/UseCheck2Panel" unique_id=2069857794]
+[node name="UseCheck2Label" type="Label" parent="H/UseCheck2Panel" unique_id=3537507]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_vertical = 1
-offset_transform_position = Vector2(0, 8)
-theme_override_colors/font_color = Color(0.52156866, 0.45882353, 0.05490196, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_x = 1
-theme_override_constants/shadow_offset_y = 1
-theme_override_constants/shadow_outline_size = 1
-theme_override_font_sizes/font_size = 8
-text = "/"
-horizontal_alignment = 1
-vertical_alignment = 1
-resize_font_to_fit = true
-
-[node name="UseCheck3Panel" type="PanelContainer" parent="H" unique_id=1012151734]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(20, 20)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-offset_transform_position = Vector2(0, -12)
-theme_override_styles/panel = SubResource("StyleBoxFlat_2xfs3")
-
-[node name="UseCheck3Label" type="Label" parent="H/UseCheck3Panel" unique_id=359254985]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 1
-offset_transform_position = Vector2(0, 8)
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -1)
 theme_override_colors/font_color = Color(0.4392157, 0.02745098, 0.02745098, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
 theme_override_constants/shadow_outline_size = 1
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 20
+text = "/"
 horizontal_alignment = 1
-vertical_alignment = 1
-resize_font_to_fit = true
+
+[node name="UseCheck3Panel" type="Panel" parent="H" unique_id=732065954]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+offset_transform_position = Vector2(0, -12)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2xfs3")
+
+[node name="UseCheck3Label" type="Label" parent="H/UseCheck3Panel" unique_id=1026181494]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 1
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -1)
+theme_override_colors/font_color = Color(0.4392157, 0.02745098, 0.02745098, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 1
+theme_override_font_sizes/font_size = 20
+text = "/"
+horizontal_alignment = 1

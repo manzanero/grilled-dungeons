@@ -2,30 +2,32 @@ class_name MonsterCatalog
 
 
 class MonsterDefinition:
-	var name
-	var health
-	var dice
-	var bonus
-	var treassure
-	var texture_path
+	var name: String
+	var max_health: int
+	var dice: int
+	var bonus: int
+	var armor: int
+	var treassure: int
+	var texture_path: String
 	var data: Dictionary:
 		get:
 			return {
 				"name": name,
-				"health": health,
+				"max_health": max_health,
 				"dice": dice,
 				"bonus": bonus,
 				"treassure": treassure,
 				"texture_path": texture_path,
 			}
 	
-	func _init(new_name, new_health, new_dice, new_bonus, new_texture_path):
+	func _init(new_name: String, new_max_health: int, new_dice: int, new_bonus: int, new_texture_path: String):
 		name = new_name
-		health = new_health
+		max_health = new_max_health
 		dice = new_dice
 		bonus = new_bonus
 		texture_path = new_texture_path
-		treassure = 2 if health > 9 else 1 if health > 5 else 0
+		if max_health < 20:
+			treassure = 2 if max_health > 9 else 1 if max_health > 5 else 0
 
 
 

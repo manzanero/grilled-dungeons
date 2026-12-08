@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cetkdh6rw66em"]
+
+[ext_resource type="PackedScene" uid="uid://b44kros1taj3h" path="res://ui/dice/dice_tray.tscn" id="1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pstx4"]
+
+[node name="DiceTrayCompact" unique_id=579083116 instance=ExtResource("1")]
+custom_minimum_size = Vector2(180, 0)
+size_flags_vertical = 1
+theme_override_styles/panel = SubResource("StyleBoxEmpty_pstx4")
+tray_title = "Dados del jugador"
+
+[node name="Stage" parent="Layout" parent_id_path=PackedInt32Array(435859770) index="0" unique_id=644932283]
+custom_minimum_size = Vector2(0, 132)
+
+[node name="World" parent="Layout/Stage/View" parent_id_path=PackedInt32Array(1295422500) index="0" unique_id=433933822]
+size = Vector2i(180, 132)
+
+[node name="Values" parent="Layout" parent_id_path=PackedInt32Array(435859770) index="1" unique_id=1963068946]
+custom_minimum_size = Vector2(0, 23)
+theme_override_font_sizes/normal_font_size = 16

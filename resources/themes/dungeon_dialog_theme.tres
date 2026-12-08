@@ -1,0 +1,26 @@
+[gd_resource type="Theme" format=3 uid="uid://dx3vxamx6vowo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7fqx3"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.15364581, 0.15364581, 0.15364581, 0.6)
+border_width_left = 4
+border_width_top = 8
+border_width_right = 4
+border_width_bottom = 8
+border_color = Color(0.2994792, 0.2994792, 0.2994792, 0.49019608)
+border_blend = true
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[resource]
+Button/constants/outline_size = 4
+Button/styles/normal = SubResource("StyleBoxFlat_7fqx3")
+ModalTitle/base_type = &"Label"
+ModalTitle/colors/font_color = Color(0.95, 0.83, 0.56, 1)
+ModalTitle/constants/outline_size = 4

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bgbtl5jehi4do" path="res://assets/world/world.gd" id="1_l57e8"]
 [ext_resource type="PackedScene" uid="uid://b0a6n5u0soqdp" path="res://assets/camera/camera.tscn" id="2_l57e8"]
+[ext_resource type="ArrayMesh" uid="uid://ctlu67kmwrhnm" path="res://resources/rooms/meshes/cell_x/cell_x.obj" id="3_88ng3"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5f7xe"]
 sky_top_color = Color(0.22656249, 0.22656249, 0.3020833, 1)
@@ -30,3 +31,319 @@ environment = SubResource("Environment_l57e8")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1115551172]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+
+[node name="Bounds" type="Node3D" parent="." unique_id=1859609060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -1, -2.5)
+
+[node name="0" type="MeshInstance3D" parent="Bounds" unique_id=894146195]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -2.5, 0, -2.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="1" type="MeshInstance3D" parent="Bounds" unique_id=122919530]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 2.5, 0, -2.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="2" type="MeshInstance3D" parent="Bounds" unique_id=475034764]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 7.5, 0, -2.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="3" type="MeshInstance3D" parent="Bounds" unique_id=799310822]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 12.5, 0, -2.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="4" type="MeshInstance3D" parent="Bounds" unique_id=1377352335]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 17.5, 0, -2.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="5" type="MeshInstance3D" parent="Bounds" unique_id=1092446923]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 22.5, 0, -2.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="6" type="MeshInstance3D" parent="Bounds" unique_id=2093386081]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 27.5, 0, -2.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="7" type="MeshInstance3D" parent="Bounds" unique_id=351092787]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 32.5, 0, -2.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="8" type="MeshInstance3D" parent="Bounds" unique_id=1905751356]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 37.5, 0, -2.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="9" type="MeshInstance3D" parent="Bounds" unique_id=1583387096]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 42.5, 0, -2.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="10" type="MeshInstance3D" parent="Bounds" unique_id=2100505819]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 47.5, 0, -2.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="11" type="MeshInstance3D" parent="Bounds" unique_id=670115602]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 52.5, 0, -2.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="12" type="MeshInstance3D" parent="Bounds" unique_id=864850191]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 52.5, 0, 2.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="13" type="MeshInstance3D" parent="Bounds" unique_id=2143220930]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 52.5, 0, 7.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="14" type="MeshInstance3D" parent="Bounds" unique_id=1575931150]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 52.5, 0, 12.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="15" type="MeshInstance3D" parent="Bounds" unique_id=2020766972]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 52.5, 0, 17.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="16" type="MeshInstance3D" parent="Bounds" unique_id=1134708063]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 52.5, 0, 22.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="17" type="MeshInstance3D" parent="Bounds" unique_id=768694009]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 52.5, 0, 27.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="18" type="MeshInstance3D" parent="Bounds" unique_id=494901303]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 52.5, 0, 32.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="19" type="MeshInstance3D" parent="Bounds" unique_id=1826532687]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 52.5, 0, 37.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="20" type="MeshInstance3D" parent="Bounds" unique_id=963305322]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 52.5, 0, 42.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="21" type="MeshInstance3D" parent="Bounds" unique_id=73069924]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 52.5, 0, 47.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="22" type="MeshInstance3D" parent="Bounds" unique_id=1857295102]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 52.5, 0, 52.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="23" type="MeshInstance3D" parent="Bounds" unique_id=2127271535]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 47.5, 0, 52.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="24" type="MeshInstance3D" parent="Bounds" unique_id=229659241]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 42.5, 0, 52.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="25" type="MeshInstance3D" parent="Bounds" unique_id=1356036376]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 37.5, 0, 52.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="26" type="MeshInstance3D" parent="Bounds" unique_id=666906085]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 32.5, 0, 52.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="27" type="MeshInstance3D" parent="Bounds" unique_id=2096883632]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 27.5, 0, 52.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="28" type="MeshInstance3D" parent="Bounds" unique_id=571306139]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 22.5, 0, 52.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="29" type="MeshInstance3D" parent="Bounds" unique_id=1154926162]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 17.5, 0, 52.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="30" type="MeshInstance3D" parent="Bounds" unique_id=789426031]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 12.5, 0, 52.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="31" type="MeshInstance3D" parent="Bounds" unique_id=1902116976]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 7.5, 0, 52.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="32" type="MeshInstance3D" parent="Bounds" unique_id=1072098513]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, 2.5, 0, 52.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="33" type="MeshInstance3D" parent="Bounds" unique_id=614238469]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, -2.5, 0, 52.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="34" type="MeshInstance3D" parent="Bounds" unique_id=134809204]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, -2.5, 0, 47.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="35" type="MeshInstance3D" parent="Bounds" unique_id=1764749665]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, -2.5, 0, 42.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="36" type="MeshInstance3D" parent="Bounds" unique_id=1730386847]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, -2.5, 0, 37.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="37" type="MeshInstance3D" parent="Bounds" unique_id=1405075465]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, -2.5, 0, 32.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="38" type="MeshInstance3D" parent="Bounds" unique_id=1814400529]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, -2.5, 0, 27.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="39" type="MeshInstance3D" parent="Bounds" unique_id=1853233913]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, -2.5, 0, 22.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="40" type="MeshInstance3D" parent="Bounds" unique_id=174289075]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, -2.5, 0, 17.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="41" type="MeshInstance3D" parent="Bounds" unique_id=29388189]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, -2.5, 0, 12.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="42" type="MeshInstance3D" parent="Bounds" unique_id=553507261]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, -2.5, 0, 7.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="43" type="MeshInstance3D" parent="Bounds" unique_id=2105064419]
+transform = Transform3D(-1, 0, -2.3849761e-08, 0, 1, 0, 2.3849761e-08, 0, -1, -2.5, 0, 2.5)
+mesh = ExtResource("3_88ng3")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1124970609]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1537046986]
+layout_mode = 3
+anchors_preset = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="DamageLabel" type="Label" parent="CanvasLayer/Control" unique_id=1719243293]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -11.5
+offset_right = 15.0
+offset_bottom = 11.5
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.5989584, 0.17105523, 0.16211763, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "-1"
+
+[node name="HealingLabel" type="Label" parent="CanvasLayer/Control" unique_id=1454449297]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -19.0
+offset_top = -11.5
+offset_bottom = 11.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.1635258, 0.4296875, 0.1351943, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "+1"
+
+[node name="CombatLabel" type="Label" parent="CanvasLayer/Control" unique_id=885425737]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -13.5
+offset_top = -17.0
+offset_right = 13.5
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.43137255, 0.16411132, 0.12537952, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 42
+text = "¡Empieza el combate!"
+
+[node name="AsaultLabel" type="Label" parent="CanvasLayer/Control" unique_id=675616854]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -13.5
+offset_top = -17.0
+offset_right = 13.5
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.6171875, 0.52765125, 0.3721872, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "¡Asalto X!"
+
+[node name="CriticLabel" type="Label" parent="CanvasLayer/Control" unique_id=1943707689]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -13.5
+offset_top = -17.0
+offset_right = 13.5
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.27747047, 0.4375, 0.22305292, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "¡Crítico!"
+
+[node name="BlockedLabel" type="Label" parent="CanvasLayer/Control" unique_id=508960363]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -13.5
+offset_top = -17.0
+offset_right = 13.5
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.388993, 0.41404694, 0.4392157, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "¡Bloqueado!"
+
+[node name="DrawLabel" type="Label" parent="CanvasLayer/Control" unique_id=1554414576]
+visible = false
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -13.5
+offset_top = -17.0
+offset_right = 13.5
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.388993, 0.41404694, 0.4392157, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "¡Empate!"

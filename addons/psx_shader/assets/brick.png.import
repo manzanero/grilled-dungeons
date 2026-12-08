@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cola7d6yxyptw"
 path.s3tc="res://.godot/imported/brick.png-d07fbfcfdcfd18f75246a1c097e3afd3.s3tc.ctex"
+path.etc2="res://.godot/imported/brick.png-d07fbfcfdcfd18f75246a1c097e3afd3.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://addons/psx_shader/assets/brick.png"
-dest_files=["res://.godot/imported/brick.png-d07fbfcfdcfd18f75246a1c097e3afd3.s3tc.ctex"]
+dest_files=["res://.godot/imported/brick.png-d07fbfcfdcfd18f75246a1c097e3afd3.s3tc.ctex", "res://.godot/imported/brick.png-d07fbfcfdcfd18f75246a1c097e3afd3.etc2.ctex"]
 
 [params]
 

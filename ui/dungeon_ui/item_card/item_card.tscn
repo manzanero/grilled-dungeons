@@ -1,0 +1,220 @@
+[gd_scene format=3 uid="uid://cl77ho6d5d2y3"]
+
+[ext_resource type="StyleBox" uid="uid://druyoehyvxus7" path="res://ui/dungeon_ui/monster_card/monster_box_flat.tres" id="1_xem6v"]
+[ext_resource type="Script" uid="uid://pcb2t41jr2eh" path="res://ui/dungeon_ui/item_card/item_card.gd" id="2_xv63c"]
+[ext_resource type="Texture2D" uid="uid://xa0h6qstspld" path="res://resources/ui/objects_64.png" id="3_xem6v"]
+[ext_resource type="Texture2D" uid="uid://o3uf2lhb5ns2" path="res://resources/ui/hand1.png" id="4_8e3aq"]
+[ext_resource type="Texture2D" uid="uid://r2nq7eug6htd" path="res://resources/ui/ranged.png" id="4_bqydr"]
+[ext_resource type="Texture2D" uid="uid://ce6ojmftvjjth" path="res://resources/ui/hand2.png" id="5_bqydr"]
+[ext_resource type="Texture2D" uid="uid://bd5cbeh3b7q7h" path="res://resources/ui/armor.png" id="6_l7i38"]
+[ext_resource type="Texture2D" uid="uid://b3kbhvjnrl8sx" path="res://resources/ui/shoes.png" id="7_p3w2j"]
+[ext_resource type="Texture2D" uid="uid://dnh7m3ypecf8c" path="res://resources/ui/magic.png" id="8_xem6v"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0w6t0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jbmf6"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.5755209, 0.5755209, 0.5755209, 1)
+border_width_left = 4
+border_width_top = 8
+border_width_right = 4
+border_width_bottom = 8
+border_blend = true
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0y742"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bvad8"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q33xb"]
+atlas = ExtResource("3_xem6v")
+region = Rect2(0, 0, 64, 64)
+
+[node name="ItemCard" type="PanelContainer" unique_id=1244613973]
+custom_minimum_size = Vector2(88, 88)
+offset_top = -0.099098206
+offset_right = 88.0
+offset_bottom = 87.9009
+theme_override_styles/panel = ExtResource("1_xem6v")
+script = ExtResource("2_xv63c")
+
+[node name="ActivationButton" type="Button" parent="." unique_id=1040693952]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_0w6t0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jbmf6")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_0w6t0")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_jbmf6")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_0y742")
+theme_override_styles/focus = SubResource("StyleBoxFlat_bvad8")
+toggle_mode = true
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1290053390]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 8
+
+[node name="ObjectTextureRect" type="TextureRect" parent="MarginContainer" unique_id=1732971031]
+unique_name_in_owner = true
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+mouse_filter = 2
+texture = SubResource("AtlasTexture_q33xb")
+stretch_mode = 2
+
+[node name="H2" type="HBoxContainer" parent="." unique_id=1824430723]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="H" type="HBoxContainer" parent="." unique_id=1169094415]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Hand1TextureRect" type="TextureRect" parent="H" unique_id=644176221]
+unique_name_in_owner = true
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+mouse_filter = 2
+texture = ExtResource("4_8e3aq")
+stretch_mode = 4
+
+[node name="Hand2TextureRect" type="TextureRect" parent="H" unique_id=2139292691]
+unique_name_in_owner = true
+visible = false
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+mouse_filter = 2
+texture = ExtResource("5_bqydr")
+stretch_mode = 4
+
+[node name="ArmorTextureRect" type="TextureRect" parent="H" unique_id=1614191964]
+unique_name_in_owner = true
+visible = false
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+mouse_filter = 2
+texture = ExtResource("6_l7i38")
+stretch_mode = 4
+
+[node name="ShoesTextureRect" type="TextureRect" parent="H" unique_id=1518218416]
+unique_name_in_owner = true
+visible = false
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+mouse_filter = 2
+texture = ExtResource("7_p3w2j")
+stretch_mode = 4
+
+[node name="MagicTextureRect" type="TextureRect" parent="H" unique_id=495781494]
+unique_name_in_owner = true
+modulate = Color(0.2867356, 0.4336352, 0.6197916, 1)
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 8
+mouse_filter = 2
+texture = ExtResource("8_xem6v")
+stretch_mode = 4
+
+[node name="M" type="MarginContainer" parent="." unique_id=136341714]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 8
+
+[node name="NameLabel" type="Label" parent="M" unique_id=1775409004]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(64, -1)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/line_spacing = -4
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "Trampa de rocas"
+autowrap_mode = 3
+
+[node name="RangedTextureRect" type="TextureRect" parent="M" unique_id=1179761983]
+unique_name_in_owner = true
+self_modulate = Color(1, 0.8666667, 0.42352942, 1)
+texture_filter = 3
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(4, 0)
+mouse_filter = 2
+texture = ExtResource("4_bqydr")
+stretch_mode = 2
+
+[node name="RangedInitLabel" type="Label" parent="M" unique_id=1294904325]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(53.37, -1)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8, 20)
+theme_override_constants/line_spacing = -4
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "1-"
+horizontal_alignment = 2
+autowrap_mode = 3
+
+[node name="RangedLabel" type="Label" parent="M" unique_id=1537177942]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(53.37, -1)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 20)
+theme_override_constants/line_spacing = -4
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "3"
+horizontal_alignment = 2
+autowrap_mode = 3

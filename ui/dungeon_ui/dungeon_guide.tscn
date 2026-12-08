@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dhh72pxregbnq"]
+
+[ext_resource type="PackedScene" path="res://ui/dungeon_ui/dungeon_dialog.tscn" id="1"]
+[ext_resource type="Script" uid="uid://bhnypogtul6nb" path="res://ui/dungeon_ui/dungeon_guide.gd" id="2"]
+
+[node name="DungeonGuide" unique_id=2008210257 instance=ExtResource("1")]
+script = ExtResource("2")
+inflict_image = null
+damage_image = null
+block_image = null
+critical_image = null
+ranged_image = null
+title = ""
+dialog_text = ""
+ok_button_text = "Aceptar"
+cancel_button_text = ""
+panel_width = 400.0
+overlay_layer = 95
+
+[node name="Layer" parent="." index="0" unique_id=1359261037]
+visible = true
+
+[node name="DialogMessage" parent="Layer/Shade/Center/Frame/Panel/Margin/Content" parent_id_path=PackedInt32Array(100735092) index="1"]
+horizontal_alignment = 0

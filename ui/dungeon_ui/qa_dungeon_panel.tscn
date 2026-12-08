@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://d3s6s8ehs2w53"]
+
+[ext_resource type="PackedScene" uid="uid://s18ec3kerilx" path="res://ui/dungeon_ui/dungeon_modal.tscn" id="1"]
+[ext_resource type="Script" uid="uid://dskhk5srnc7uj" path="res://ui/dungeon_ui/qa_dungeon_panel.gd" id="2"]
+
+[node name="QaDungeonPanel" unique_id=1342060699 instance=ExtResource("1")]
+script = ExtResource("2")
+overlay_layer = 90
+
+[node name="Layer" parent="." index="0" unique_id=1359261037]
+visible = true
+
+[node name="Frame" parent="Layer/Shade/Center" parent_id_path=PackedInt32Array(1453203125) index="0" unique_id=71353706]
+custom_minimum_size = Vector2(0, 640)
+
+[node name="Content" parent="Layer/Shade/Center/Frame/Panel/Margin" parent_id_path=PackedInt32Array(360518097) index="0" unique_id=100735092]
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Layer/Shade/Center/Frame/Panel/Margin/Content" index="0" unique_id=1448771656]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_type_variation = &"ModalTitle"
+theme_override_font_sizes/font_size = 22
+text = "Herramientas QA"
+horizontal_alignment = 1
+
+[node name="ItemFilter" type="LineEdit" parent="Layer/Shade/Center/Frame/Panel/Margin/Content" index="1" unique_id=221078903]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+placeholder_text = "Buscar objeto…"
+
+[node name="ItemList" type="OptionButton" parent="Layer/Shade/Center/Frame/Panel/Margin/Content" index="2" unique_id=636813506]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+clip_text = true
+
+[node name="AddItem" type="Button" parent="Layer/Shade/Center/Frame/Panel/Margin/Content" index="3" unique_id=602054152]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Añadir al inventario"
+
+[node name="Separator" type="HSeparator" parent="Layer/Shade/Center/Frame/Panel/Margin/Content" index="4" unique_id=303100197]
+layout_mode = 2
+
+[node name="Immortal" type="CheckButton" parent="Layer/Shade/Center/Frame/Panel/Margin/Content" index="5" unique_id=1755601684]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Inmortal (salud mínima: 1)"
+alignment = 1
+
+[node name="HealthRow" type="HBoxContainer" parent="Layer/Shade/Center/Frame/Panel/Margin/Content" index="6" unique_id=990562697]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RestoreHealth" type="Button" parent="Layer/Shade/Center/Frame/Panel/Margin/Content/HealthRow" index="0" unique_id=451630899]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Restablecer vida"
+
+[node name="HealthPlus" type="Button" parent="Layer/Shade/Center/Frame/Panel/Margin/Content/HealthRow" index="1" unique_id=1702015734]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 42)
+layout_mode = 2
+text = "+1"
+
+[node name="HealthMinus" type="Button" parent="Layer/Shade/Center/Frame/Panel/Margin/Content/HealthRow" index="2" unique_id=236204051]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 42)
+layout_mode = 2
+text = "-1"
+
+[node name="Separator2" type="HSeparator" parent="Layer/Shade/Center/Frame/Panel/Margin/Content" index="7" unique_id=449548114]
+layout_mode = 2
+
+[node name="PlayerFaces" type="LineEdit" parent="Layer/Shade/Center/Frame/Panel/Margin/Content" index="8" unique_id=48011898]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Cola de dados del Jugador"
+clear_button_enabled = true
+
+[node name="MonsterFaces" type="LineEdit" parent="Layer/Shade/Center/Frame/Panel/Margin/Content" index="9" unique_id=1892711657]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Cola de dados del monstruo"
+clear_button_enabled = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Layer/Shade/Center/Frame/Panel/Margin/Content" index="10" unique_id=1887192176]
+layout_mode = 2
+
+[node name="ApplyFaces" type="Button" parent="Layer/Shade/Center/Frame/Panel/Margin/Content/HBoxContainer" index="0" unique_id=1302449538]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Establecer cola de dados"
+
+[node name="ClearFaces" type="Button" parent="Layer/Shade/Center/Frame/Panel/Margin/Content/HBoxContainer" index="1" unique_id=1769817930]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Vaciar colas"
+
+[node name="Status" type="Label" parent="Layer/Shade/Center/Frame/Panel/Margin/Content" index="11" unique_id=1570731545]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 34)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Separator3" type="HSeparator" parent="Layer/Shade/Center/Frame/Panel/Margin/Content" index="12" unique_id=1966478838]
+layout_mode = 2
+size_flags_vertical = 10
+
+[node name="Close" type="Button" parent="Layer/Shade/Center/Frame/Panel/Margin/Content" index="13" unique_id=297542881]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_vertical = 8
+text = "Volver a Pausa"
